@@ -1,5 +1,3 @@
-# Setup
-
 To get a copy of Malasakit on your local machine, navigate to your directory of choice, then run
 
 ```
