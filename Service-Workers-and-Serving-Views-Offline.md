@@ -1,0 +1,2 @@
+# Introduction
+Malasakit uses the Service Worker API to continue serving content to a client in areas with unreliable or no Internet connectivity. This document provides a brief introduction to service workers and the programming conventions surrounding them, lays down protocol for using the app field testers and developers, and lists additional resources and documentations for the Service Worker API.
