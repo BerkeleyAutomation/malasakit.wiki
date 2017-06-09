@@ -20,7 +20,7 @@ These packages include:
 * `pylint`: a code style evaluator
 * `pylint_django`: a `pylint` plugin that is aware of Django-specific conventions
 * `pyyaml`: a library for parsing [YAML files](http://www.yaml.org/)
-* `django-htmlmin`: a Django plugin that minifies a page's HTML before serving (reduces the amount of data that needs to be sent)
+* `django-htmlmin`: a Django plugin that minifies a rendered templates's HTML before serving the page (reduces the amount of data that needs to be sent to the client)
 
 The easiest way to install these packages is to use [`pip`](https://pip.pypa.io/en/stable/installing/), a Python package manager, by running
 
