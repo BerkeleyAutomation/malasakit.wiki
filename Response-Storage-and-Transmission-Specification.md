@@ -9,25 +9,16 @@ A complete response by one respondent is a JSON object that has the following fo
 
 ```js
 {
-    "question-ratings": [
-        {
-            "qid": ...,
-            "score": ...
-        },
+    "question-ratings": {
+        <qid>: <score>,
         ...
-    ],
+    },
     "comments": [
-        {
-            "qid": ...,
-            "score": ...
-        },
+        <qid>: <message>,
         ...
     ],
     "comment-ratings": [
-        {
-            "cid": ...,
-            "msg": ...
-        },
+        <cid>: <score>,
         ...
     ],
     "respondent-data": {
@@ -46,8 +37,7 @@ Some notes:
   The `language` is determined by the language last used by the respondent.
   This also determines what language we believe the comments are written in.
 * Because `language` is required, it is implied that `respondent-data` is also required.
-* The `qid` fields for objects in the lists bound to the `question-ratings` and `comments` attributes correspond to the `id` fields of the `QuantitativeQuestion` and `QualitativeQuestion` models, respectively.
-* The `qid`, `score`, `cid`, and `msg` fields are required for any user feedback objects (that is, members of the `question-ratings`, `comments`, and `comment-ratings` lists).
+* The `<qid>` key of the objects bound to the `question-ratings` and `comments` attributes correspond to the `id` fields of the `QuantitativeQuestion` and `QualitativeQuestion` models, respectively.
 
 ## Response Storage
 
