@@ -14,6 +14,6 @@ Fieldtesters operating in areas with little to no Internet connectivity should d
 4. If the service worker was properly installed, the landing page should reappear despite the lack of connection.
 
 # For Developers
-
+Service workers can be finicky to test and debug. Because they are only registered once and run in the background, they should be tested in Chrome Incognito windows (`Ctrl-Shift-N` or `Cmd-Shift-N`) to ensure they are unregistered and reloaded each time. You can access the debug console of a service worker by going to `chrome://serviceworker-internals` and clicking `Inspect`. 
 
 For more information, please see [Google's introduction to service workers](https://developers.google.com/web/fundamentals/getting-started/primers/service-workers) and the [Service Worker API spec on MDN](https://developer.mozilla.org/en-US/docs/Web/API/Service_Worker_API)
