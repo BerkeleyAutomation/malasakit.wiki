@@ -13,14 +13,14 @@ A complete response by one respondent is a JSON object that has the following fo
         <qid>: <score>,
         ...
     },
-    "comments": [
+    "comments": {
         <qid>: <message>,
         ...
-    ],
-    "comment-ratings": [
+    },
+    "comment-ratings": {
         <cid>: <score>,
         ...
-    ],
+    },
     "respondent-data": {
         "age": ...,
         "gender": ...,
