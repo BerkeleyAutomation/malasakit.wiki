@@ -6,9 +6,14 @@ The [Service Worker API](https://developer.mozilla.org/en-US/docs/Web/API/Servic
 
 When a Malasakit user first connects to a landing page, a service worker script will be installed on their device. It will then cache all required views, scripts, and other assets from the server. This script is page-independent and will run in the background even when the Malasakit tab is closed. If Internet access is lost, the script will serve the static resources cached earlier, including the script that [[caches user responses in local storage | Response-Storage-and-Transmission-Specification ]]. This will allow the app to continue collecting responses as normal.
 
-# Field Test Protocol
+# For Fieldtesters
 Fieldtesters operating in areas with little to no Internet connectivity should do the following:
 1. Download Google Chrome onto the field test device
 2. In an area with Internet connectivity, connect to Malasakit on the field test device.
 3. To test if service worker installation succeeded, disable the device's WiFi. Then, reload the webpage.
 4. If the service worker was properly installed, the landing page should reappear despite the lack of connection.
+
+# For Developers
+
+
+For more information, please see [Google's introduction to service workers](https://developers.google.com/web/fundamentals/getting-started/primers/service-workers) and the [Service Worker API spec on MDN](https://developer.mozilla.org/en-US/docs/Web/API/Service_Worker_API)
