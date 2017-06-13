@@ -10,8 +10,8 @@ When a Malasakit user first connects to a landing page, a service worker script 
 Fieldtesters operating in areas with little to no Internet connectivity should do the following:
 1. Download Google Chrome onto the field test device
 2. In an area with Internet connectivity, connect to Malasakit on the field test device.
-3. To test if service worker installation succeeded, disable the device's WiFi. Then, reload the webpage.
-4. If the service worker was properly installed, the landing page should reappear despite the lack of connection.
+3. To test if service worker installation succeeded, disable the device's Internet connection. Then, reload the webpage.
+4. If the service worker was properly installed, the landing page should reappear despite the lack of connection. 
 
 # For Developers
 Service workers can be finicky to test and debug. Because they are only registered once and run in the background, they should be tested in Chrome Incognito windows (`Ctrl-Shift-N` or `Cmd-Shift-N`) to ensure they are unregistered and reloaded each time. You can access the debug console of a service worker by going to `chrome://serviceworker-internals` and clicking `Inspect`. 
