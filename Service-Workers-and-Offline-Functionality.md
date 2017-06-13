@@ -18,4 +18,23 @@ Service workers can be finicky to test and debug. Because they are only register
 
 ![Service Worker window](http://i.imgur.com/QYa6PfI.png)
 
+### JavaScript Promises
+The Service Worker API is implemented on top of the Promises API. In short, a `Promise` represents some value that may not yet be known. Each `Promise` can be passed callbacks that will be called upon its resolution.
+
+For more information, please see the [Promises API spec on MDN](https://developer.mozilla.org/en-US/docs/Web/JavaScript/Reference/Global_Objects/Promise)
+
+### Service Worker Registration
+A Service Worker must be called from other JavaScript running in a page. 
+
+### Service Worker Installation
+The Service Worker script should have an event listener bound to the `install` event. Upon firing, the passed-in callback should open the cache (in a promise), then add all desired static resources to the cache. Each resource is identified in the cache by the URL that was called in order to request it.
+
+### Service Worker Fetching
+The script should have an additional event bound to the `fetch` event. With a proper Service Worker installation, this event will fire whenever a request is made on a page in the domain. 
+
+In this app, we are using the [network first, then cache](https://developers.google.com/web/fundamentals/instant-and-offline/offline-cookbook/#network-falling-back-to-cache) design. This means that the when a page makes a request, the Service Worker will first attempt to pull the most updated resources from the server, and if it fails (due to a bad Internet connection), it will then serve it up from the cache. A drawback is that a spotty Internet connection may mean the request to the server takes several seconds to time out before falling back to the cache. Implementation details are covered in the link above.
+
+### Service Worker Script Location and URL Resolution
+For security reasons, a Service Worker cannot request any resources outside of its own scope, as defined by its URL. For example, if the script's URL is `/pcari/sw.js`, it can only request other resources that also are "in `/pcari/`", such as `/pcari/resource1.html` or `/pcari/static/resource2.html`. 
+
 For more information, please see [Google's introduction to service workers](https://developers.google.com/web/fundamentals/getting-started/primers/service-workers) and the [Service Worker API spec on MDN](https://developer.mozilla.org/en-US/docs/Web/API/Service_Worker_API)
