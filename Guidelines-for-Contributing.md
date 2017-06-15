@@ -83,4 +83,6 @@ Once the criteria for merging are met, use the "squash and merge" option instead
 This keeps the `master` branch clean and free of many small commits.
 Optionally, delete the development branch you were working on, to avoid clutter.
 
+Ideally, each development branch implements one atomic (self-contained) feature--this makes reviewing a pull request easy, and allows others to receive your changes often without having to pull from another development branch.
+
 Because of our procedure for checking pull requests, you can be assured that code in `master` is always working.
