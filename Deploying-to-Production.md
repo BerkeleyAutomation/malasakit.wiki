@@ -1,6 +1,7 @@
 TODO: 
 * Disable debug mode with `DEBUG = False`.
 * Enable minification with `HTML_MINIFY = True`.
+* Minify static assets.
 * Generate a new `SECRET_KEY` and the secret key to Apache's `envvars`.
 * Add the `mysql_pass` to Apache's `envvars`.
 * Create superuser accounts for accessing the admin panel.
