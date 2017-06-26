@@ -1,4 +1,4 @@
-###### Getting Started
+###### Logistics
 
 * [Setup](https://github.com/BerkeleyAutomation/malasakit-v1/wiki/Setup)
 * [Guidelines for Contributing](https://github.com/BerkeleyAutomation/malasakit-v1/wiki/Guidelines-for-Contributing)
