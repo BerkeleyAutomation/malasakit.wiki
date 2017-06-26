@@ -89,6 +89,6 @@ Because of our procedure for checking pull requests, you can be assured that cod
 
 ## Creating a Release and Versioning
 When the code is ready to be released to the public, navigate to [the releases page](https://github.com/BerkeleyAutomation/malasakit-v1/releases) and use the "Draft a new release" button.
-The major release number should always be `v1`. (`v2` is explicitly reserved for versions of Malasakit that include an audio interface, such as a feature phone.)
+The major release number should always be `v1`. (`v2` is explicitly reserved for versions of Malasakit that include an audio interface, such support for feature phones.)
 Check with the maintainers on the minor release number.
 Releases that are stable but require additional testing should have `-beta` appended to the tag.
