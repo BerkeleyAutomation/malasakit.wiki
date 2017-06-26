@@ -56,7 +56,7 @@ The packages Malasakit uses are:
 * `lessc`: a compiler for [LESS](http://lesscss.org/), a CSS preprocessor
 * `watch-lessc`: an application that watches your LESS files for changes, then automatically compiles them with `lessc`
 
-As mentioned, these packages are not strictly necessary unless you wish to work on the styling of the site (there are many [sites that will compile LESS for you](http://less2css.org/)).
+As mentioned, these packages are not strictly necessary unless you wish to work on the styling of the site. (If you only want to deploy the application or work on the back-end, there are many [sites that will compile LESS for you](http://less2css.org/).)
 
 ## Data
 This repository does not include data generated in production.
