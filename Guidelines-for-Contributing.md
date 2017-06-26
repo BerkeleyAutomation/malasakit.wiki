@@ -86,3 +86,9 @@ Optionally, delete the development branch you were working on, to avoid clutter.
 Ideally, each development branch implements one atomic (self-contained) feature--this makes reviewing a pull request easy, and allows others to receive your changes often without having to pull from another development branch.
 
 Because of our procedure for checking pull requests, you can be assured that code in `master` is always working.
+
+## Creating a Release and Versioning
+When the code is ready to be released to the public, navigate to [the releases page](https://github.com/BerkeleyAutomation/malasakit-v1/releases) and use the "Draft a new release" button.
+The major release number should always be `v1`. (`v2` is explicitly reserved for versions of Malasakit that include an audio interface, such as a feature phone.)
+Check with the maintainers on the minor release number.
+Releases that are stable but require additional testing should have `-beta` appended to the tag.
