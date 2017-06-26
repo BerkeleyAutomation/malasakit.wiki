@@ -49,6 +49,15 @@ $ deactivate
 
 You can always set up a virtual environment with [Anaconda](http://justinmi.me/blog/2017/04/15/python-virtual-env).
 
+For front-end development, you may want to install [`node` and `npm`](https://www.npmjs.com/get-npm), which allow you to install packages written in JavaScript.
+(You can think of `npm` as the JavaScript analog of `pip` for Python.)
+
+The packages Malasakit uses are:
+* `lessc`: a compiler for [LESS](http://lesscss.org/), a CSS preprocessor
+* `watch-lessc`: an application that watches your LESS files for changes, then automatically compiles them with `lessc`
+
+As mentioned, these packages are not strictly necessary unless you wish to work on the styling of the site (there are many [sites that will compile LESS for you](http://less2css.org/)).
+
 ## Data
 This repository does not include data generated in production.
 To set up a local database for development purposes, from the `malasakit-django` directory, run
@@ -65,4 +74,4 @@ $ python manage.py runserver
 ```
 
 to bring up a local development server, which will print out helpful debug information if necessary.
-Next, open up a web browser, navigate to `localhost:8000/pcari`. If everything worked, you should see a landing page.
+Next, open up a web browser, navigate to `localhost:8000`. If everything worked, you should see a landing page.
