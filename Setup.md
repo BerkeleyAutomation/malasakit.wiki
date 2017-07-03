@@ -107,6 +107,12 @@ To automatically compile `main.less` when you make changes to the file, run
 $ watch-lessc -i main.less -o main.min.css
 ```
 
+### Other Dependencies
+
+Django's translation system relies on [GNU's `xgettext`](https://www.gnu.org/savannah-checkouts/gnu/gettext/manual/html_node/xgettext-Invocation.html).
+`xgettext` is installed by default on most Linux systems.
+On macOS, `xgettext` can be installed through `brew`.
+
 ## Data
 This repository does not include data generated in production.
 To set up a local database for development purposes, from the `malasakit-django` directory, run

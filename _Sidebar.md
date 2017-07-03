@@ -9,4 +9,5 @@
 * [Models](https://github.com/BerkeleyAutomation/malasakit-v1/wiki/Models)
 * [Local Storage](https://github.com/BerkeleyAutomation/malasakit-v1/wiki/Response-Storage-and-Transmission-Specification)
 * [Service Workers](https://github.com/BerkeleyAutomation/malasakit-v1/wiki/Service-Workers-and-Offline-Functionality)
-* [UI / UX](https://github.com/BerkeleyAutomation/malasakit-v1/wiki/UI---UX)
+* [User Interface](https://github.com/BerkeleyAutomation/malasakit-v1/wiki/User-Interface)
+* [Translation](https://github.com/BerkeleyAutomation/malasakit-v1/wiki/Translation)
