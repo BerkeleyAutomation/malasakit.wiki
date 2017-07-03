@@ -1,5 +1,5 @@
 Malasakit is a multilingual application that was designed to scale well with many languages.
-This involves translating two different kinds of text:
+This involves translating two different classes of text:
 * Comments (also known as ideas) should be translated by using the [history tracking functionality](https://github.com/BerkeleyAutomation/malasakit-v1/wiki/Models#tracking-history).
   Essentially, you want to create a revision that branches off from the original comment.
   1. From the admin panel, begin editing the comment you would like to translate.
@@ -14,16 +14,39 @@ This involves translating two different kinds of text:
 
 Django extends the [GNU `xgettext` utility](https://www.gnu.org/savannah-checkouts/gnu/gettext/manual/html_node/xgettext-Invocation.html) to prepare strings in the code and templates for translation.
 This preparation involves crawling through the source tree, gathering strings marked for translation, and exporting them to [text files](https://www.gnu.org/software/gettext/manual/html_node/PO-Files.html) for a translator to edit.
-Once the translator has finished translating each piece of text, you compile the text files into production-ready [data files](https://www.gnu.org/software/gettext/manual/html_node/MO-Files.html).
+Once the translator has finished translating each message, you compile the text files into production-ready [data files](https://www.gnu.org/software/gettext/manual/html_node/MO-Files.html).
 These data files are loaded into memory when the application starts, so translation simply becomes a lookup operation (that is, computationally cheap, with no database involved).
 
-### Marking Strings for Translation
+## Enabling a Language
+
+The languages Malasakit supports are listed in `malasakit-django/cafe/settings.py` under the `LANGUAGES` setting, like so:
+
+```python
+LANGUAGES = (
+    ('en', _('English')),
+    ('tl', _('Filipino')),
+)
+```
+
+Each entry contains a tuple of two entries: a language code (such as `en`) and a translated version of the language's full name.
+(See the "Marking Strings for Translation" section for why the language names are wrapped with the `_(...)` function.)
+To begin adding a new language, you would add another entry to `LANGUAGES`, then run
+
+```
+$ python manage.py makemigrations
+$ python manage.py migrate
+```
+
+from `malasakit-django`.
+This will update the `language` fields of the `Comment` and `Respondent` models to be compatible the new `LANGUAGES`.
+
+## Marking Strings for Translation
 
 In Python sources, strings are marked for translation by wrapping them inside a function, such as `ugettext` or `ugettext_lazy` (the `u` prefix stands for Unicode).
 These functions are often aliased as `_` for brevity, so you will often see code such as
 
 ```python
-from django.translation.utils import ugettext_lazy as _
+from django.utils.translation import ugettext_lazy as _
 
 ...
 
@@ -39,9 +62,32 @@ In templates, strings are marked for translation with Django-specific tags:
 {% endblocktrans %}
 ```
 
-## Adding a Language
+Note that [Django considers English as a "base language"](https://docs.djangoproject.com/en/1.11/topics/i18n/translation/#using-a-non-english-base-language).
+This means the English translation is used as a key to the translated text of every other language, and that strings marked for translation should be in English.
 
-1.
+## Gathering Translatable Strings
+
+Once you are ready to gather the translatable strings, from the repository top level, run
+
+```
+$ make preparetrans
+```
+
+to prepare for translation.
+This target does several things:
+1. Run a custom `manage.py` command called `makedbtrans`.
+   Django, by default, only pulls translatable strings from `.py`, `.html`, and `.txt` files in the source tree.
+   This means that text that lives in the database, such as question prompts, are excluded from the crawling process.
+   `makedbtrans` was written to address this issue.
+2. Run an augmented version of `makemessages`, Django's command for crawling the source tree.
+   Malasakit extends `makemessages` to work with `makedbtrans`.
+3. Delete intermediary files created from running `makedbtrans`.
+
+At the conclusion of this process, for every language specified in `LANGUAGES` except for the base language `en`, there will be a new file at `malasakit-django/locale/<language-code>/LC_MESSAGES/django.po` that holds the messages for a translator.
+
+## Messsage Files
+
+
 
 ## References
 
