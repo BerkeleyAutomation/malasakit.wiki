@@ -87,13 +87,13 @@ This target does several things:
 At the conclusion of this process, for every language specified in `LANGUAGES` except for the base language `en`, there will be a new message file at `malasakit-django/locale/<language-code>/LC_MESSAGES/django.po`.
 These text files are ready to be handed off to a translator.
 
-## Messsage Files
+## Messsage File Syntax
 
 The format of a new message file looks like this:
 
 ```
 #: QuantitativeQuestion.prompt:1
-msgid "I have suffered the consequence of a typhoon or flood"
+msgid "I have suffered the consequence of a typhoon or flood."
 msgstr ""
 
 #: pcari/templates/rate-comments.html:17
@@ -104,6 +104,11 @@ msgid ""
 "participants who answered the quantitative questions similarly."
 msgstr ""
 
+#: pcari/models.py:431
+#, python-format
+msgid "\"%(option)s\" is not a valid option"
+msgstr ""
+
 ...
 ```
 
@@ -112,15 +117,57 @@ Typically, comments are used to denote where the string was found.
 Here, the first string came from the `prompt` field of a `QuantitativeQuestion` instance with an `id` of 1, and the second string came from line 17 of the `rate-comments.html` template.
 
 The `msgid "..."` line gives the English text to be translated, and the `msgstr ""` line should give the translated text of the `msgid` line it is paired with.
+Translators should also be aware of the following notes on message file syntax:
 
-You will notice that long messages can be broken up onto several separate lines.
-When the message file is compiled, these lines are concatenated together.
-For instance, for the second `msgid` in the example above would become
+* You will notice that long messages can be broken up onto several separate lines.
+  When the message file is compiled, these lines are concatenated together.
+  For instance, for the second `msgid` in the example above would become
 
 ```
 msgid "Each icon below is a comment made by another participant. Next to each icon is the topic of the comment, or <span class=\"no-tag\">(?)</span> if no topic was found. Comments that are closer together were authored by participants who answered the quantitative questions similarly."
 ```
 
-## References
+* The second `msgid` above also contains markup tags: `<span class="no-tag">(?)</span>` (the `\` before `"` escapes the double-quote).
+  Anything in `<...>` or `</...>` should not be translated.
+  However, you should translate the text in between the tags, so for `<div id="message">Hello</div>`, you should translate `Hello` while keeping the tags verbatim in the `msgstr`.
+
+* The third `msgid` above contains a [format specifier](https://docs.python.org/2/library/string.html#formatspec) `%(option)s`.
+  The `%` starts a placeholder, the `(option)` gives the placeholder the name of "option", and `s` means the placeholder is a string.
+  Translators should repeat the placeholder as-is in the `msgstr`.
+
+* Take care not to change the `msgid` because the strings in the source are matched exactly to those in the message file.
+  If a `msgid` needs to be corrected, update the string in the source or database first, then `preparetrans` again, which will update the message files.
+
+For the example given at the start of this section, the completed message file for the Tagalog locale, located at `malasakit-django/locale/tl/LC_MESSAGES/django.po`, should look like this:
+
+```
+#: QuantitativeQuestion.prompt:1
+msgid "I have suffered the consequence of a typhoon or flood."
+msgstr "Malawak at mabigat ang epekto ng bagyo o pagbabaha sa akin."
+
+#: pcari/templates/rate-comments.html:17
+msgid ""
+"Each icon below is a comment made by another participant. Next to each icon "
+"is the topic of the comment, or <span class=\"no-tag\">(?)</span> if no "
+"topic was found. Comments that are closer together were authored by "
+"participants who answered the quantitative questions similarly."
+msgstr ""
+"Ang bawat imahe sa ibaba ay naglalaman ng ibinigay na komento ng ibang kalahok. "
+"Sa tabi ng bawat imahe ay ang paksa ng komento, o <span class=\"no-tag\">"
+"(?)</span> kung walang natagpuang paksa. Ang mga komentong malapit sa isa’t "
+"isa ay ibinigay ng mga kalahok na sumagot sa katulad na mga kuwantitatibong "
+"tanong."
+
+#: pcari/models.py:431
+#, python-format
+msgid "\"%(option)s\" is not a valid option"
+msgstr "\"%(option)s\" ay wala sa mga pagpipilian"
+
+...
+```
+
+## Compiling Message Files
+
+## Additional References
 
 * [Django Translation Reference](https://docs.djangoproject.com/en/1.11/topics/i18n/translation/)
