@@ -30,7 +30,7 @@ LANGUAGES = (
 ```
 
 Each entry contains a tuple of two entries: a language code (such as `en`) and a translated version of the language's full name.
-(See the [below](#marking-strings-for-translation) for why the language names are wrapped with the `_(...)` function.)
+(See [below](#marking-strings-for-translation) for why the language names are wrapped with the `_(...)` function.)
 To begin adding a new language, you would add another entry to `LANGUAGES`, then run
 
 ```
@@ -56,7 +56,7 @@ translated_hello_world = _('Hello world')
 
 Once Django detects what language a user wants to use, the `_` function will return the appropriate translation.
 For Malasakit, preferred language is detected by examining the URL for a language code.
-(For instance, `/tl/landing/` tells all `_` functions to return the Tagalog translation for given strings.)
+(For instance, `/tl/landing/` tells all calls to `_` to return the Tagalog translation for given strings.)
 
 Similarly, for templates, strings are marked for translation with Django-specific tags:
 * Short static strings are often marked like `{% trans 'Hello world' %}`.
