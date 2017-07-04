@@ -28,6 +28,7 @@ These packages include:
 * `pyyaml`: a library for parsing [YAML files](http://www.yaml.org/)
 * `django-htmlmin`: a Django plugin that minifies a rendered template's HTML before serving the page (reduces the amount of data that needs to be sent to the client)
 * `unicodecsv`: a wrapper around Python's default `csv` package that supports Unicode strings
+* [`selenium`](http://www.seleniumhq.org/): the Selenium WebDriver, bindings to automate browser interactions in Python for integration testing (requires the [ChromeDriver](https://sites.google.com/a/chromium.org/chromedriver/getting-started) binary)
 
 The easiest way to install these packages is to use [`pip`](https://pip.pypa.io/en/stable/installing/), a Python package manager, by running
 
