@@ -187,4 +187,4 @@ When making message files, Django will automatically integrate existing translat
 
 ## Additional References
 
-* [Django Translation Reference](https://docs.djangoproject.com/en/1.11/topics/i18n/translation/)
+* [Django translation guide](https://docs.djangoproject.com/en/dev/topics/i18n/translation/)
