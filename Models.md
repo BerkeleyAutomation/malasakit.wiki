@@ -61,4 +61,21 @@ The reason for this behavior is twofold.
 Transferring comments to children would necessitate a many-to-many relationship, which significantly complicates the structure of the models.
 Furthermore, there is a need to distinguish between revisions.
 For instance, if the rating distribution changes dramatically after a quantitative question's wording is revised, then lumping all of the ratings together rather than attaching them to their respective question instances would result in a loss of information.
-You would traverse the revision tree if you wanted to obtain some sort of aggregate.
+Instead, you would traverse the revision tree if you wanted to obtain some sort of aggregate over all revisions.
+
+## Question and Response Models
+
+The core of the database consists of concrete models derived from the abstract `Question` and `Response` models.
+Generally speaking, there is a one-to-one correspondence between question and response models:
+* The `QuantitativeQuestion` model is paired with the `QuantitativeQuestionRating` model.
+* The `QualitativeQuestion` model is paired with the `Comment` model.
+* The `OptionQuestion` model is paired with the `OptionQuestionChoice` model.
+
+Each of these pairings allow for the collection
+* Quantitative questions collect numeric data (typically gauging sentiment on a numerical scale).
+* Qualitative questions collect unstructured text responses.
+* Option questions collect selections from sets of items (not necessarily ordered).
+
+Note that these models should be independent of any input types because, besides breaking the abstraction barrier between the presentation and the function of questions, two different input types can still collect the same fundamental type of data.
+For instance, ranges and numeric text box inputs can both collect quantitative question data, so creating a `SliderQuestion` and a `NumberQuestion` would be redundant.
+Instead, to enable one to choose what input type to use for a given question, each question should define an `input_type` field with static choices (or a class attribute, for question types with a single fixed input type).
