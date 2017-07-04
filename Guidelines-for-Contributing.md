@@ -1,5 +1,5 @@
 ## Conventions
-We follow the [Google Python Style Guide](https://google.github.io/styleguide/pyguide.html), which calls for running the `pylint` linter over source code.
+Malasakit follows the [Google Python Style Guide](https://google.github.io/styleguide/pyguide.html), which calls for running the `pylint` linter over source code.
 `pylint` itself checks for compliance with [PEP 8](https://www.python.org/dev/peps/pep-0008/), a style guide for standard Python code.
 
 Avoid tracking data files.
