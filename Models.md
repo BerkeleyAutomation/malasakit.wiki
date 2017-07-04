@@ -18,13 +18,37 @@ When editing an instance, a new instance should be saved instead.
 Therefore, all models inherit from an abstract `History` model, which has the following fields:
 * `active`: a boolean flag indicating whether an instance is considered "active" or not.
   Only active instances are selected when rendering pages and processing data.
-  Inactive instances are effectively hidden from end users, and are intended to act as archives for previous versions of active instances.
+  Inactive instances are effectively hidden from end users, and are intended to act as archived versions of active instances.
+  Therefore, inactive instances cannot be edited from the admin panel.
 * `predecessor`: a nullable foreign key to another instance of the same model.
   This field points to which "parent" instance the more recent "child" descended from, or a null value if the "child" is the original.
-  Note that the field is many-to-one rather than one-to-one, so a "parent" can have multiple "children", which allows for a tree structure of revisions.
+  Note that the field is many-to-one rather than one-to-one, so a "parent" can have multiple "children", which allows for a tree structure of revisions (much like barebones `git`, except there's no ability to merge two branches together).
+
+### Saving and Deleting Revisions
+
+Internally, history tracking functionality consists of two separate processes: saving and deletion.
+The former, saving version history, is implemented at the site administration layer.
+When an existing instance is saved from the admin panel, the admin site invokes a custom save processing hook.
+First, the site uses the instance primary key to fetch the old instance from the database.
+Next, the revised instance is compared field-by-field to the old one.
+If only the field that changed was `active` (or no field at all), then the instance is updated in-place (that is, no new instance is created).
+Otherwise, a new instance is created whose predecessor is the old instance, and the old instance is marked as inactive.
+
+Version history deletion is implemented at the signal dispatching layer, which exists at a lower layer of abstraction than the site administration layer.
+When an instance is deleted, Django emits `pre_delete` and `post_delete` [signals](https://docs.djangoproject.com/en/1.11/topics/signals/) before and after the object is removed from the database.
+Custom hooks on history tracking models receive these signals and perform the following actions:
+* All "children" have their `predecessor` field updated to point to the deleted instance's `predecessor`, much like how one would perform deletion at an arbitrary node for trees.
+  This avoids issues with dangling pointers.
+* Next, the deleted instance passes on its `active` status to its predecessor (if the predecessor exists).
+  The rationale behind this action is to imitate "rollback" behavior, where an active deleted instance defers to its predecessor, a previous revision, which is activated.
+
+Note that the deletion hook is run on *all* instances, including those deleted from the console, for instance, whereas saving an instance from the console will bypass the save procedure described above, using the default in-place update procedure instead.
+This is because there is never a case where "children" revisions should lose contact with previous revisions, but there are a few edge cases where saving should *not* create a new instance (toggling the "active" flag is the best example of this exception).
 
 The following subsections present common use cases for tracking history.
 
-### Changing Question Wording
+### Revising Question Wording
+
+
 
 ### Translating Comments
