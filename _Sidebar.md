@@ -7,7 +7,7 @@
 ###### Architecture
 
 * [Models](https://github.com/BerkeleyAutomation/malasakit-v1/wiki/Models)
-* [Local Storage](https://github.com/BerkeleyAutomation/malasakit-v1/wiki/Response-Storage-and-Transmission-Specification)
+* [Local Storage](https://github.com/BerkeleyAutomation/malasakit-v1/wiki/Local-Storage)
 * [Service Workers](https://github.com/BerkeleyAutomation/malasakit-v1/wiki/Service-Workers-and-Offline-Functionality)
 * [User Interface](https://github.com/BerkeleyAutomation/malasakit-v1/wiki/User-Interface)
 * [Translation](https://github.com/BerkeleyAutomation/malasakit-v1/wiki/Translation)

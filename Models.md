@@ -26,6 +26,7 @@ Django then writes migration files to the `migrations` directory of the targeted
 
 While `makemigrations` is intelligent, it will not be able to handle complex changes, such as moving data in one model into two separate ones.
 Therefore, one may need to [manually edit the latest migration source](https://docs.djangoproject.com/en/1.11/howto/writing-migrations/) at this point to obtain the desired database state.
+Generally speaking, operations such as adding new models, adding new fields, and altering exiting fields do not require intervention.
 Finally, use the `migrate` of `manage.py` to apply migrations to the current database.
 
 Migration files should never be changed retroactively because doing so could result in inconsistent states.
