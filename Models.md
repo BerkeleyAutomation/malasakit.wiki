@@ -45,11 +45,20 @@ Custom hooks on history tracking models receive these signals and perform the fo
 Note that the deletion hook is run on *all* instances, including those deleted from the console, for instance, whereas saving an instance from the console will bypass the save procedure described above, using the default in-place update procedure instead.
 This is because there is never a case where "children" revisions should lose contact with previous revisions, but there are a few edge cases where saving should *not* create a new instance (toggling the "active" flag is the best example of this exception).
 
-The following subsections present common use cases for tracking history.
+### History Structure
 
-### Revising Question Wording
+As discussed, the many-to-one `predecessor` relationship supports a tree structure of revisions.
+* In cases where there should only be one variant of an object (for instance, only one update-to-date version of a question), one should get a linear revision tree (that is, a singly linked list).
+  The tail of this list should be the only active node.
+  This is the default behavior expected by the admin site.
+  Parent nodes are deactivated automatically when saving a new revision, so as long as one only edits the tail, no further actions are necesary to create this pattern.
+* There are other cases where having several active variants at once is desired (for instance, multiple translations of a comment).
+  This is achieved by editing the parent as in the linear history case, but reactivating a parent revision to create a separate branch.
 
-This is the standard case for using history tracking.
-Suppose an administrator wishes to change a quantitative question's wording.
-
-### Translating Comments
+Note that child revisions do not receive the relationships of their parent.
+For instance, a revised comment does not receive the ratings of its unrevised predecessor.
+The reason for this behavior is twofold.
+Transferring comments to children would necessitate a many-to-many relationship, which significantly complicates the structure of the models.
+Furthermore, there is a need to distinguish between revisions.
+For instance, if the rating distribution changes dramatically after a quantitative question's wording is revised, then lumping all of the ratings together rather than attaching them to their respective question instances would result in a loss of information.
+You would traverse the revision tree if you wanted to obtain some sort of aggregate.

@@ -9,4 +9,4 @@ Malasakit extends the default admin site to provide a number of enhancements.
 
 On the "Statistics" page, you can compare the distribution of responses for different quantitative questions.
 
-![](assets/quantitative-responses.png)
+![](assets/img/quantitative-responses.png)

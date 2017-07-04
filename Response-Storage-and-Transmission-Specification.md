@@ -33,7 +33,7 @@ A complete response by one respondent is a JSON object that has the following fo
 ```
 
 Some notes:
-* The `language` attribute of the object bound to the `respondent-data` attribute is mandatory. 
+* The `language` attribute of the object bound to the `respondent-data` attribute is mandatory.
   The `language` is determined by the language last used by the respondent.
   This also determines what language we believe the comments are written in.
 * Because `language` is required, it is implied that `respondent-data` is also required.
@@ -58,7 +58,7 @@ As the user completes the survey, we unserialize the response object of the curr
 
 On every page, the client will attempt to push any responses by inactive respondents to the server at the endpoint `/pcari/save-response` using an AJAX POST request. An inactive respondent is one whose identifier is not the `current` identifier. The client only deletes the inactive respondent's response from `localStorage` if the request completes successfully. When the client is offline (which we can detect by using a timeout on the POST request), the inactive respondent's data is kept. This way, we can accumulate the responses of multiple users offline.
 
-There are three ways in which a user's session is invalidated (that is, their identifier no longer becomes the value mapped to by `current`): 
+There are three ways in which a user's session is invalidated (that is, their identifier no longer becomes the value mapped to by `current`):
 1. The user completes the survey. In this case, the `current` key-value pair is removed from `localStorage`, which allows the client to push the last user's responses as soon as the application is online (retrieving a nonexistent key from `localStorage` returns `null`, which will not be equal to any ID).
 2. The user clicks the "Begin" button. This covers the case where a respondent does not complete the survey. The next respondent forces the previous respondent to be marked as "inactive".
 3. The date and time at which the user began their session is more than a day old (this time delta can be computed from the ID timestamp). This also covers the case of (2), but does not require a new `current` respondent (this is particularly helpful for field staff).
