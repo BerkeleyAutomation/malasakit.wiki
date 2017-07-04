@@ -49,6 +49,7 @@ The following subsections present common use cases for tracking history.
 
 ### Revising Question Wording
 
-
+This is the standard case for using history tracking.
+Suppose an administrator wishes to change a quantitative question's wording.
 
 ### Translating Comments

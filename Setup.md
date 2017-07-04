@@ -38,7 +38,7 @@ $ pip install -r requirements.txt
 from the top level of the repository.
 This will install the packages listed in the `requirements.txt` file globally, which typically requires superuser privileges (that is, `sudo`).
 
-#### Virtual Environment
+#### Using a Virtual Environment
 
 Alternatively, you may only want to install packages locally for this particular project.
 The [`virtualenv`](https://virtualenv.pypa.io/en/stable/) tool, which can be installed with
@@ -122,6 +122,7 @@ $ python manage.py migrate
 ```
 
 After this command, you should now see a `db.sqlite3` file in the `malasakit-django` directory.
+
 To obtain a populated SQLite file, contact the maintainers.
 
 ## Running the Application

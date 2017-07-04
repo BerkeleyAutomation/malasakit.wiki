@@ -11,3 +11,4 @@
 * [Service Workers](https://github.com/BerkeleyAutomation/malasakit-v1/wiki/Service-Workers-and-Offline-Functionality)
 * [User Interface](https://github.com/BerkeleyAutomation/malasakit-v1/wiki/User-Interface)
 * [Translation](https://github.com/BerkeleyAutomation/malasakit-v1/wiki/Translation)
+* [Site Administration](https://github.com/BerkeleyAutomation/malasakit-v1/wiki/Site-Administration)
