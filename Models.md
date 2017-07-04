@@ -71,11 +71,19 @@ Generally speaking, there is a one-to-one correspondence between question and re
 * The `QualitativeQuestion` model is paired with the `Comment` model.
 * The `OptionQuestion` model is paired with the `OptionQuestionChoice` model.
 
-Each of these pairings allow for the collection
+Each of these pairings allow for the collection of different types of data:
 * Quantitative questions collect numeric data (typically gauging sentiment on a numerical scale).
 * Qualitative questions collect unstructured text responses.
 * Option questions collect selections from sets of items (not necessarily ordered).
 
+One could also easily extend the `Question` and `Response` base models to allow for other types of data collection.
+
 Note that these models should be independent of any input types because, besides breaking the abstraction barrier between the presentation and the function of questions, two different input types can still collect the same fundamental type of data.
-For instance, ranges and numeric text box inputs can both collect quantitative question data, so creating a `SliderQuestion` and a `NumberQuestion` would be redundant.
+For instance, ranges and numeric text box inputs can both collect quantitative question data, so creating `SliderQuestion` and `NumberQuestion` models would be redundant.
 Instead, to enable one to choose what input type to use for a given question, each question should define an `input_type` field with static choices (or a class attribute, for question types with a single fixed input type).
+
+## Additional References
+
+* [Internal workings of Django's Object-Relational Mapper (ORM)](https://docs.djangoproject.com/en/dev/ref/models/meta/)
+* [Foreign key usage (used extensively)](https://docs.djangoproject.com/en/dev/ref/models/fields/#django.db.models.ForeignKey)
+* [`QuerySet` API reference (used extensively)](https://docs.djangoproject.com/en/dev/ref/models/querysets/)
