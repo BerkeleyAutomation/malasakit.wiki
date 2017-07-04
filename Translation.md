@@ -8,7 +8,7 @@ This involves translating two classes of text:
   3. Click the inactive original comment, mark it as active using the checkbox, then click "Save".
 * Templating text consists of all the static text that goes into the pages.
   Unlike comments, templating text is not user-generated, so the amount of translation that needs to be done is limited.
-  For this type of text, we use Django's built-in localization system, which the remainder of this document addresses.
+  For this type of text, Malasakit uses Django's built-in localization system, which the remainder of this document addresses.
 
 ## Overview
 
@@ -30,7 +30,7 @@ LANGUAGES = (
 ```
 
 Each entry contains a tuple of two entries: a language code (such as `en`) and a translated version of the language's full name.
-(See the "Marking Strings for Translation" section for why the language names are wrapped with the `_(...)` function.)
+(See the [below](#marking-strings-for-translation) for why the language names are wrapped with the `_(...)` function.)
 To begin adding a new language, you would add another entry to `LANGUAGES`, then run
 
 ```
@@ -54,7 +54,11 @@ from django.utils.translation import ugettext_lazy as _
 translated_hello_world = _('Hello world')
 ```
 
-In templates, strings are marked for translation with Django-specific tags:
+Once Django detects what language a user wants to use, the `_` function will return the appropriate translation.
+For Malasakit, preferred language is detected by examining the URL for a language code.
+(For instance, `/tl/landing/` tells all `_` functions to return the Tagalog translation for given strings.)
+
+Similarly, for templates, strings are marked for translation with Django-specific tags:
 * Short static strings are often marked like `{% trans 'Hello world' %}`.
 * Longer strings or strings containing placeholders for input may be marked as
 ```html
@@ -167,6 +171,19 @@ msgstr "\"%(option)s\" ay wala sa mga pagpipilian"
 ```
 
 ## Compiling Message Files
+
+Once the translations have been completed, from the top level of the repository, run
+
+```
+$ make compiletrans
+```
+
+For each locale, Django will create a compiled `django.mo` alongside the `django.po` message file.
+This is what Django will use at runtime, so no further actions are necessary.
+
+## Revising Translations
+
+When making message files, Django will automatically integrate existing translations with any new messages, so it is not possible to accidentally overwrite or lose translations you have (old translations are merely commented out using `#`).
 
 ## Additional References
 
