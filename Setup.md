@@ -83,7 +83,7 @@ For front-end development, you should install [`node` and `npm`](https://www.npm
 (You can think of `npm` as the JavaScript analog of `pip` for Python.)
 
 The packages Malasakit uses are:
-* `lessc`: a compiler for [LESS](http://lesscss.org/), a CSS preprocessor that allows for greater abstraction
+* `less`: a compiler for [LESS](http://lesscss.org/), a CSS preprocessor that allows for greater abstraction
 * `watch-lessc`: an application that watches your LESS files for changes, then automatically compiles them with `lessc`
 
 To install these packages with `npm`, run
