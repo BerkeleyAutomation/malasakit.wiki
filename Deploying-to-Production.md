@@ -1,10 +1,53 @@
-TODO:
-* Disable debug mode with `DEBUG = False`.
-* Minify static assets.
-* Generate a new `SECRET_KEY` and the secret key to Apache's `envvars`.
-* Add the `mysql_pass` to Apache's `envvars`.
-* Create superuser accounts for accessing the admin panel.
-* Fill out translations.
-* Run `make all`.
-* Set `STATIC_ROOT` appropriately, run `python manage.py collectstatic` to gather all static files, and map the `STATIC_URL` to the `STATIC_ROOT` in the Apache configuration.
-* Set up site to serve HTTPS only, and redirect HTTP to HTTPS.
+As of this writing, Malasakit is deployed on a production server that uses Apache.
+The following tasks should be completed the first time Malasakit is deployed:
+- Set the MySQL password as an environment variable `mysql_pass` in Apache's `envvars`.
+- Set a `SECRET_KEY` in `cafe/settings.py`.
+  You can generate a new secret key by creating a new Django app.
+- Create any superuser accounts needed for accessing the admin panel.
+  This can be done either from the admin panel by another superuser, or from the command line by using the `createsuperuser` command of `manage.py`.
+- Fill out all message files with translations.
+  Message files can be prepared with `make preparetrans` from the repository top level.
+- Configure the site to serve HTTPS only, and redirect all HTTP requests as HTTPS.
+  This is not only good security practice, but is needed for browsers to trust [service workers](https://github.com/BerkeleyAutomation/malasakit-v1/wiki/Service-Workers-and-Offline-Functionality) so that Malasakit can run offline.
+  [LetsEncrypt](https://letsencrypt.org/) is a good place to start for obtaining an HTTPS certificate, and `certbot` makes configuration relatively painless.
+- Identify a static root, the filesystem path where all static files are stored.
+  The static root is controlled by the `STATIC_ROOT` setting in `cafe/settings.py`.
+  If you are serving Malasakit alongside other web applications, you may want to pool their static files together.
+  By default, the static root is `cafe/static`.
+- Initialize the `pcari` database in MySQL.
+  This can be done with `make createproddb`.
+  The `pcari` database can be deleted with `make deleteproddb`.
+  Once the database exists, use `./manage.py migrate --run-syncdb` to initialize empty tables.
+  See the instructions below for [importing data from SQLite](#importing-data-from-sqlite).
+
+Every time Malasakit is run, the following steps should be followed:
+- Update the source tree (if the project is a `git` repository, you can use `git pull origin master`).
+  Fix any merge conflicts.
+- Run `make deploy` from the project top level.
+  This accomplishes several tasks:
+    - Disables debug mode by setting `DEBUG = False` in `cafe/settings.py`.
+        - Disables Django's static resource server, which is not robust enough for use in production (serve static resources through Apache itself by mapping the `STATIC_URL` to the `STATIC_ROOT`, and disable directory traversal).
+        - Disables debug pages, which are served when an error is thrown.
+          Debug pages in production are a security vulnerability because of the wealth of system information they provide.
+        - Enables HTML minification.
+        - Switches over [to MySQL from SQLite](https://github.com/BerkeleyAutomation/malasakit-v1/wiki/Models#choosing-a-database-implementation).
+        - Only allows `opinion.berkeley.edu` as an authorized host (the `ALLOWED_HOSTS` setting).
+    - Minifies static assets as needed (for instance, running `lessc` over LESS files).
+    - Collects static files in `STATIC_ROOT`.
+    - Compiles translations for use in production.
+- Set `APP_URL_ROOT` in `pcari/static/js/client.js` and `URL_ROOT` in `cafe/settings.py` to the base URL path the application is served from.
+
+## Importing Data from SQLite
+
+To import data from SQLite, temporarily set `DEBUG = True` (to use SQLite instead of MySQL), place `db.sqlite3` into `malasakit-django`, then run
+
+```
+$ ./manage.py migrate
+$ ./manage.py dumpdata --natural-primary --natural-foreign > data.json
+```
+
+Next, assuming you have an empty MySQL database `pcari`, switch off debug with `DEBUG = False` (to use MySQL), then run
+
+```
+$ ./manage.py loaddata data.json
+```

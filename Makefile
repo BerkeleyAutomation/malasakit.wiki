@@ -1,7 +1,8 @@
 BUILD_PATH=build
-SOURCES=Home.md Setup.md Translation.md
+SOURCES=Home.md Setup.md Guidelines-for-Contributing.md Deploying-to-Production.md Models.md Translation.md
 INTERMEDIARY_TARGETS=$(addprefix $(BUILD_PATH)/,$(SOURCES:.md=.pdf))
 TARGET=$(BUILD_PATH)/malasakit-wiki.pdf
+MARGIN=22
 
 all: $(TARGET)
 
@@ -13,9 +14,9 @@ $(INTERMEDIARY_TARGETS): $$(patsubst $(BUILD_PATH)/%.pdf,%.md,$$@) $(BUILD_PATH)
 	$(eval PAGE_NAME=$(patsubst $(BUILD_PATH)/%.pdf,%,$@))
 	$(eval HTML=$(BUILD_PATH)/$(PAGE_NAME).html)
 	$(eval HTML_HEADER=$(BUILD_PATH)/header-$(PAGE_NAME).html)
-	echo '<h1>$(PAGE_NAME)</h1>' > $(HTML_HEADER)
+	echo '<h1>$(shell echo $(PAGE_NAME) | sed -e 's/-/ /g')</h1>' > $(HTML_HEADER)
 	pandoc -s --from=markdown_github --to=html5 --css=$(shell git rev-parse --show-toplevel)/assets/css/github.css --include-before-body=$(HTML_HEADER) $< -o $(HTML)
-	wkhtmltopdf -T 25 -B 25 -L 25 -R 25 $(HTML) $@
+	wkhtmltopdf -T $(MARGIN) -B $(MARGIN) -L $(MARGIN) -R $(MARGIN) $(HTML) $@
 	rm $(HTML)
 	rm $(HTML_HEADER)
 
