@@ -76,7 +76,7 @@ This is because there is never a case where "children" revisions should lose con
 
 ### History Structure
 As discussed, the many-to-one `predecessor` relationship supports a tree structure of revisions.
-* In cases where there should only be one variant of an object (for instance, only one update-to-date version of a question), one should get a linear revision tree (that is, a singly linked list).
+* In cases where there should only be one variant of an object (for instance, only one up-to-date version of a question), one should get a linear revision tree (that is, a singly linked list).
   The tail of this list should be the only active node.
   This is the default behavior expected by the admin site.
   Parent nodes are deactivated automatically when saving a new revision, so as long as one only edits the tail, no further actions are necesary to create this pattern.
