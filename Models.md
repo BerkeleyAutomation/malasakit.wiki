@@ -57,7 +57,7 @@ Therefore, all models inherit from an abstract `History` model, which has the fo
 ### Saving and Deleting Revisions
 Internally, history tracking functionality consists of two separate processes: saving and deletion.
 The former, saving version history, is implemented at the site administration layer.
-When an existing instance is saved from the admin panel, the admin site invokes a custom save processing hook.
+When an existing instance is saved from the [admin panel](https://github.com/BerkeleyAutomation/malasakit-v1/wiki/Site-Administration), the admin site invokes a custom save processing hook.
 First, the site uses the instance primary key to fetch the old instance from the database.
 Next, the revised instance is compared field-by-field to the old one.
 If only the field that changed was `active` (or no field at all), then the instance is updated in-place (that is, no new instance is created).
