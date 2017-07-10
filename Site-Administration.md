@@ -37,7 +37,7 @@ That is, reference fields such as foreign keys or one-to-one relationships are r
 
 The icon displayed when respondents can review the ideas of others is configurable from the "Configuration" page, which is reachable through the navigation bar links.
 
-![](assets/img/admin-configuration-page.png)
+![Admin site configuration page](assets/img/admin-configuration-page.png)
 
 Any image file with a maximum size of 24 by 24 pixels may be chosen.
 When the bloom icon is changed, a `bloom-icon.json` static file is created or updated (for instance, `/pcari/static/data/bloom-icon.json`).
