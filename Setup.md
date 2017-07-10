@@ -86,14 +86,13 @@ The packages Malasakit uses are:
 * `less`: a compiler for [LESS](http://lesscss.org/), a CSS preprocessor that allows for greater abstraction
 * `watch-lessc`: an application that watches your LESS files for changes, then automatically compiles them with `lessc`
 
-To install these packages with `npm`, run
+To install these packages with `npm`, from the top level of the repository, run
 
 ```
-$ npm install <package-name> -g
+$ npm install -g
 ```
 
-where `<package-name>` is the name of the package you are trying to install.
-The `-g` flag tells NPM to install the package globally, so you may need to prepend this command with `sudo`.
+The `-g` flag tells NPM to install the packages listed in `dependencies` and `devDependencies` in `package.json` globally, so you may need to prepend this command with `sudo`.
 
 To compile the stylesheets once, navigate to `malasakit-v1/malasakit-django/pcari/static/css`, then run
 
