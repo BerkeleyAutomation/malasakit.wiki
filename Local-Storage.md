@@ -72,3 +72,9 @@ If connectivity is available and the response is successfully pushed, the respon
 Otherwise, the client holds onto the non-`current` responses.
 
 ### Expiration Behavior
+
+Expired non-response resources (that have names not starting with the `response-` prefix) that also have a defined endpoint will attempt to retrieve JSON from that endpoint and write the data to their `data` attributes.
+Fetching data successfully will also update the `timestamp`.
+
+`current` is a special case.
+On expiration, `data` is set to `null`, freeing up a stale response to be pushed to the server, even if the response was never completed.
