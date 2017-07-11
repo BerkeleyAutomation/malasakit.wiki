@@ -10,10 +10,19 @@ This page documents the design for Malasakit's user interface, which was driven 
    Thus, Malasakit uses only custom-build styling.
    In fact, everything fits in one stylesheet, `main.min.css`.
 
-Malasakit uses [LESS](http://lesscss.org/), a CSS preprocessor with useful abstraction.
+Malasakit uses [LESS](http://lesscss.org/), a CSS preprocessor with useful abstractions.
 A `main.less` file imports directives from other `.less` files, and is compiled into `main.min.css`, which should be minified in production.
 
 ## Page Structure
+
+Every template is derived from `base.html` using [template inheritance](https://docs.djangoproject.com/en/dev/ref/templates/language/#id1).
+This base template does the following:
+- Link to static files: jQuery, `client.js`, `sw-bootstrap.js` (imports a service worker script `sw.js`), and `main.min.css`.
+- Add a navigation bar to the top of the page with a list of languages to select from (uses hyperlinks to navigate between languages).
+- Add a heading.
+- Add a footnote with brief acknowledgements.
+
+Each of the visible components is wrapped in a `div.container` element, which centers the content and constrains it to a maximum width of 960 pixels.
 
 ## Pages
 
