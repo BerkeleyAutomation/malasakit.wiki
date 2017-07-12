@@ -46,7 +46,7 @@ The user's numerical response is also displayed, for two reasons.
 1. First, it clears up ambiguity with regard to the user's exact answer.
 2. Second, it makes the ["Peer Responses"](#peer-responses) page more understandable by illustrating the user's reply is numerical in nature.
 
-The `Skip` and `Submit` buttons are colored red and blue, respectively, to distinguish them to a user at a glance.
+The "Skip" and "Submit" buttons are colored red and blue, respectively, to distinguish them to a user at a glance.
 
 ![Quantitative questions page, previously skipped question](assets/img/walkthrough/quantitative-questions-skipped.png)
 
@@ -94,6 +94,7 @@ Collecting multiple fields not only narrows down how many suggestions the autoco
 
 Because this is the last page in the survey, the "Next" button prompts the user to confirm their responses.
 Once this confirmation is obtained, previous responses cannot be edited (both for technical reasons and for minimizing social influence bias).
+As with the quantitative questions, the "Yes" and "No" buttons are colored blue and red, respectively, for immediate visual distinction.
 
 ### Peer Responses
 
