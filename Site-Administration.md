@@ -5,7 +5,7 @@ Malasakit extends the default admin site to provide a number of enhancements.
 
 The home page of the admin site is shown below.
 
-![Admin site home](assets/img/admin-home.png)
+![Admin site home](assets/img/admin/home.png)
 
 Some useful auxillary pages are linked on the right side of the blue navigation bar at the top.
 There are two modules under the "Site Administration" heading.
@@ -13,7 +13,7 @@ The first is for managing users and permissions through the authentication syste
 The second is for managing PCARI-specific data.
 Clicking on the "Comments" link takes you to the following page.
 
-![Admin comments page](assets/img/admin-comments-page.png)
+![Admin comments page](assets/img/admin/comments.png)
 
 Generally, model administration pages feature a paginated table of instance data, like the table shown above for the `Comment` model.
 Each column in the table is either a field or a dynamically calculated property (for instance, "mean score").
@@ -37,7 +37,7 @@ That is, reference fields such as foreign keys or one-to-one relationships are r
 
 The icon displayed when respondents can review the ideas of others is configurable from the "Configuration" page, which is reachable through the navigation bar links.
 
-![Admin site configuration page](assets/img/admin-configuration-page.png)
+![Admin site configuration page](assets/img/admin/config.png)
 
 Any image file with a maximum size of 24 by 24 pixels may be chosen.
 When the bloom icon is changed, a `bloom-icon.json` static file is created or updated (for instance, `/pcari/static/data/bloom-icon.json`).
@@ -49,7 +49,7 @@ By default, the bloom icon is a speech bubble depicted by the [`comment` icon of
 On the "Statistics" page, which is reachable through the navigation bar links, you can compare the distribution of responses for multiple quantitative questions.
 The histogram is drawn with [`Chart.js`](http://www.chartjs.org/).
 
-![Admin site quantitative responses histogram](assets/img/admin-quantitative-responses.png)
+![Admin site quantitative responses histogram](assets/img/admin/quantitative-responses.png)
 
 In the example shown above, we can already see an interesting distribution for question 8,
 
