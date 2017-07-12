@@ -25,6 +25,8 @@ Resources have the following attributes:
 What the `Resource` API essentially does is wrap some metadata around `data` and wrap JSON serialization and unserialization around the `localStorage.getItem` and `localStorage.setItem` methods.
 Note that resources are not limited to these attributes--resources can define custom attributes as needed.
 
+<div style="page-break-after: always;"></div>
+
 ### Response Storage
 
 Responses by users are stored just like any other resource.

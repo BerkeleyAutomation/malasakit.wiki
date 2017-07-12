@@ -45,6 +45,8 @@ to bring your local copy up-to-date with what changes others have pushed.
 Note that if two or more developers are editing the same code concurrently, you may have a merge conflict, which `git` will ask you to resolve when pulling.
 Follow GitHub's guide on [resolving local merge conflicts](https://help.github.com/articles/resolving-a-merge-conflict-using-the-command-line/).
 
+<div style="page-break-after: always;"></div>
+
 To switch to an existing branch, use
 
 ```
@@ -54,7 +56,6 @@ $ git checkout <branch-name>
 This will update all of your tracked files to the latest code available in your local `<branch-name>`.
 
 ## Build Process
-
 Every time you push to the `remote` (that is, the GitHub repository), [Travis CI](https://travis-ci.org/) will automatically build your code.
 This continuous integration service creates a sandboxed environment, clones the repository you just pushed, installs the necessary dependencies, and runs the `all` target in a top-level `Makefile`.
 This `Makefile` has two main targets:

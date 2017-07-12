@@ -24,6 +24,8 @@ This base template does the following:
 
 The contents of the top-level components ([`nav`, `header`, `main`, `footer`](https://developer.mozilla.org/en-US/docs/Web/HTML/Element)) is wrapped in a `div.container` element, which centers the content and constrains it to a maximum width of 960 pixels.
 
+<div style="page-break-after: always;"></div>
+
 ## Pages
 
 ### Landing
@@ -32,6 +34,8 @@ The contents of the top-level components ([`nav`, `header`, `main`, `footer`](ht
 
 This page is minimal, so that the user can acquaint themselves with the system and change languages, if need be.
 Ideally, the landing page should fit all on one page to avoid users having to scroll down to find the "Begin" navigation button.
+
+<div style="page-break-after: always;"></div>
 
 ### Quantitative Questions
 
@@ -51,6 +55,8 @@ The "Skip" and "Submit" buttons are colored red and blue, respectively, to disti
 ![Quantitative questions page, previously skipped question](assets/img/walkthrough/quantitative-questions-skipped.png)
 
 Users can always return to previous questions, where the slider with either be set to their previous response or reminded that they chose to skip a question.
+
+<div style="page-break-after: always;"></div>
 
 ### Rate Comments by Other Users
 
@@ -74,11 +80,15 @@ Users also are able to drag comments around the screen, in order to reveal comme
 
 When a user selects a comment to rate, the rating window appears as a modal so the user understands rating a comment is just a sub-section of current page.
 
+<div style="page-break-after: always;"></div>
+
 ### Qualitative Questions
 
 ![Qualitative questions page](assets/img/walkthrough/qualitative-questions.png)
 
 The qualitative questions are displayed on the same page since there should be very few of them (to reduce survey fatigue).
+
+<div style="page-break-after: always;"></div>
 
 ### Personal Information
 
@@ -96,6 +106,8 @@ Because this is the last page in the survey, the "Next" button prompts the user 
 Once this confirmation is obtained, previous responses cannot be edited (both for technical reasons and for minimizing social influence bias).
 As with the quantitative questions, the "Yes" and "No" buttons are colored blue and red, respectively, for immediate visual distinction.
 
+<div style="page-break-after: always;"></div>
+
 ### Peer Responses
 
 ![Peer responses page](assets/img/walkthrough/peer-responses.png)
@@ -103,6 +115,8 @@ As with the quantitative questions, the "Yes" and "No" buttons are colored blue 
 The peer responses page has to communicate a lot of information, including all the quantitative question prompts (as a reminder of what each question was about), the user's ratings, and the average ratings from other users.
 To make the page less overwhelming, distinct boxes and extensive whitespace separate the questions, and numerical data are displayed in large, easy-to-read bubbles.
 This page is shown after the user has submitted their responses (that is, cannot edit previous responses anymore) to minimize the effects of [social influence bias](http://goldberg.berkeley.edu/pubs/sanjay-recsys-v10.pdf).
+
+<div style="page-break-after: always;"></div>
 
 ### Thank You
 

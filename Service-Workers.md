@@ -13,6 +13,8 @@ Whenever connectivity is available, the cache should be refreshed with the lates
 To determine whether a service worker was successfully installed on a device, disable the device's network connection, then reload the site.
 The desired page should appear even without a connection.
 
+<div style="page-break-after: always;"></div>
+
 ## Developing with Service Workers
 Service workers can be finicky to test and debug.
 Because they are only registered once and run in the background, they must be manually unregistered and reloaded every time a change is made.

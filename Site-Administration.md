@@ -11,6 +11,9 @@ Some useful auxillary pages are linked on the right side of the blue navigation 
 There are two modules under the "Site Administration" heading.
 The first is for managing users and permissions through the authentication system (`django.contrib.auth`), which can be used to create new user accounts, for instance.
 The second is for managing PCARI-specific data.
+
+<div style="page-break-after: always;"></div>
+
 Clicking on the "Comments" link takes you to the following page.
 
 ![Admin comments page](assets/img/admin/comments.png)
@@ -43,6 +46,8 @@ Any image file with a maximum size of 24 by 24 pixels may be chosen.
 When the bloom icon is changed, a `bloom-icon.json` static file is created or updated (for instance, `/pcari/static/data/bloom-icon.json`).
 **This means that the static root needs to be writeable by the process running Malasakit.**
 By default, the bloom icon is a speech bubble depicted by the [`comment` icon of Font Awesome](http://fontawesome.io/icon/comment/).
+
+<div style="page-break-after: always;"></div>
 
 ## Viewing Quantitative Responses
 
