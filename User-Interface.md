@@ -28,10 +28,14 @@ The contents of the top-level components ([`nav`, `header`, `main`, `footer`](ht
 
 ### Landing
 
+![Landing page](assets/img/walkthrough/landing.png)
+
 This page is minimal, so that the user can acquaint themselves with the system and change languages, if need be.
 Ideally, the landing page should fit all on one page to avoid users having to scroll down to find the "Begin" navigation button.
 
 ### Quantitative Questions
+
+![Quantitative questions page](assets/img/walkthrough/quantitative-questions.png)
 
 Quantitative questions are displayed one at a time to avoid overwhelming users and allow them to focus on the question at hand.
 This observation is validated by observations in the field.
@@ -44,9 +48,13 @@ The user's numerical response is also displayed, for two reasons.
 
 The `Skip` and `Submit` buttons are colored red and blue, respectively, to distinguish them to a user at a glance.
 
+![Quantitative questions page, previously skipped question](assets/img/walkthrough/quantitative-questions-skipped.png)
+
 Users can always return to previous questions, where the slider with either be set to their previous response or reminded that they chose to skip a question.
 
 ### Rate Comments by Other Users
+
+![Comment rating page (bloom)](assets/img/walkthrough/rate-comments-bloom.png)
 
 Other users' suggestions are displayed in clusters by the similarity of the comment authors' quantitative question responses.
 This is achieved using principle component analysis, then projecting the authors' responses onto the first two principal components.
@@ -62,13 +70,19 @@ Users are free to rate up to all eight comments displayed.
 The bloom icons and tags are rendered with [`d3`'s force simulation](https://github.com/d3/d3-force) (with repulsive forces) so that overlapping icons naturally push away from one another (the exactness of the PCA projection is not a major concern).
 Users also are able to drag comments around the screen, in order to reveal comment tags that may be obstructed from view (when the force simulation fails to adequately separate comments).
 
+![Comment rating page (model)](assets/img/walkthrough/rate-comments-modal.png)
+
 When a user selects a comment to rate, the rating window appears as a modal so the user understands rating a comment is just a sub-section of current page.
 
 ### Qualitative Questions
 
+![Qualitative questions page](assets/img/walkthrough/qualitative-questions.png)
+
 The qualitative questions are displayed on the same page since there should be very few of them (to reduce survey fatigue).
 
 ### Personal Information
+
+![Personal information page](assets/img/walkthrough/personal-information.png)
 
 This page appears at the end of the survey to minimize possible effects of stereotype threat on the users' other responses.
 
@@ -76,13 +90,22 @@ Userse are queried for their province, city or municipality, and barangay.
 Each of these fields implement autocomplete functionality, but users are free to ignore suggestions (in the event districts change or our location data have mistakes in them).
 Collecting multiple fields not only narrows down how many suggestions the autocomplete makes, but also helps guarantee uniqueness (among the tens of thousands of barangays, many share the same name).
 
+![Confirm submission modal](assets/img/walkthrough/submission-confirmation.png)
+
+Because this is the last page in the survey, the "Next" button prompts the user to confirm their responses.
+Once this confirmation is obtained, previous responses cannot be edited (both for technical reasons and for minimizing social influence bias).
+
 ### Peer Responses
+
+![Peer responses page](assets/img/walkthrough/peer-responses.png)
 
 The peer responses page has to communicate a lot of information, including all the quantitative question prompts (as a reminder of what each question was about), the user's ratings, and the average ratings from other users.
 To make the page less overwhelming, distinct boxes and extensive whitespace separate the questions, and numerical data are displayed in large, easy-to-read bubbles.
 This page is shown after the user has submitted their responses (that is, cannot edit previous responses anymore) to minimize the effects of [social influence bias](http://goldberg.berkeley.edu/pubs/sanjay-recsys-v10.pdf).
 
 ### Thank You
+
+![End-of-survey page](assets/img/walkthrough/end.png)
 
 This page simply thanks the user for participating.
 The social media hooks and links to disaster preparedness resources were removed to reduce confusion regarding navigation.
