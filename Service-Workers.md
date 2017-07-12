@@ -24,25 +24,38 @@ Additionally, clicking "Inspect" will bring up a debug console for the service w
 ### JavaScript Promises
 The service worker API is implemented on top of the promises API.
 In short, a `Promise` represents a delayed computation.
-Each `Promise` can be passed callbacks that will be called upon its resolution.
+Each `Promise` can be passed callbacks that will be called upon the promise's resolution.
 
 For more information, see the [promises API specification](https://developer.mozilla.org/en-US/docs/Web/JavaScript/Reference/Global_Objects/Promise),
 
 ### Service Worker Registration
-A Service Worker must be called from other JavaScript running in a page.
+A service worker must be called from other JavaScript running in a page.
+For this reason, a `sw-bootstrap.js` script is loaded with every page and calls a `sw.js` script that contains the caching logic.
 
 ### Service Worker Installation
-The Service Worker script should have an event listener bound to the `install` event.
-Upon firing, the passed-in callback should open the cache (in a promise), then add all desired resources to the cache.
-Each resource is identified in the cache by the URL that was called in order to request it.
+The service worker script (`sw.js`, in this case) should have an event listener bound to the `install` event.
+Upon the event firing, the passed-in callback should open the cache (in a promise), then add all desired resources to the cache.
+Each resource is uniquely identified in the cache by the URL path and parameters the resource was requested from.
 
 ### Service Worker Fetching
 The script should have an additional event bound to the `fetch` event.
-With a proper Service Worker installation, this event will fire whenever a request is made on a page in the domain.
+This event will fire whenever a request is made on a page in the domain, even for non-`GET` methods.
+Non-`GET` methods should be ignored (some methods, such as the `POST` method, cannot even be cached).
 
-In this app, we are using the [network first, then cache](https://developers.google.com/web/fundamentals/instant-and-offline/offline-cookbook/#network-falling-back-to-cache) design. This means that the when a page makes a request, the Service Worker will first attempt to pull the most updated resources from the server, and if it fails (due to a bad Internet connection), it will then serve it up from the cache. A drawback is that a spotty Internet connection may mean the request to the server takes several seconds to time out before falling back to the cache. Implementation details are covered in the link above.
+In this app, we are using the [network first, then cache](https://developers.google.com/web/fundamentals/instant-and-offline/offline-cookbook/#network-falling-back-to-cache) design.
+This means that the when a page makes a request, the service worker will first attempt to pull the most up-to-date resources from the server.
+Cached resources are only served when the request fails (due to a bad connection).
+An available but intermittent connection may result in several seconds of delay before the request times out and the service worker falls back to using the cache.
 
-### Service Worker Script Location and URL Resolution
-For security reasons, a Service Worker cannot request any resources outside of its own scope, as defined by its URL. For example, if the script's URL is `/pcari/sw.js`, it can only request other resources that also are "in `/pcari/`", such as `/pcari/resource1.html` or `/pcari/static/resource2.html`.
+### Service Worker Security
+For security reasons, a service worker cannot request any resources outside of its own scope, as defined by its URL path.
+For example, if the script's URL is `/pcari/sw.js`, it can only request other resources that also are in `/pcari/`, such as `/pcari/resource1.html` or `/pcari/static/resource2.html`.
+Therefore, Malasakit serves the service worker script as a template from the `URL_ROOT` (a special case so that the script has jurisdiction over all other pages).
 
-For more information, please see [Google's introduction to service workers](https://developers.google.com/web/fundamentals/getting-started/primers/service-workers) and the [Service Worker API spec on MDN](https://developer.mozilla.org/en-US/docs/Web/API/Service_Worker_API)
+Browsers also demand that service workers be served over encrypted HTTPS (secure HTTP), and will refuse to run service workers served through an insecure protocol.
+[LetsEncrypt](https://letsencrypt.org/) is a good place to start for obtaining a certificate.
+
+## Additional References
+
+- [Google's introduction to service workers](https://developers.google.com/web/fundamentals/getting-started/primers/service-workers)
+- [Service worker API specification](https://developer.mozilla.org/en-US/docs/Web/API/Service_Worker_API)
