@@ -22,7 +22,7 @@ This base template does the following:
 - Add a heading.
 - Add a footnote with brief acknowledgements.
 
-Each of the visible components is wrapped in a `div.container` element, which centers the content and constrains it to a maximum width of 960 pixels.
+The contents of the top-level components ([`nav`, `header`, `main`, `footer`](https://developer.mozilla.org/en-US/docs/Web/HTML/Element)) is wrapped in a `div.container` element, which centers the content and constrains it to a maximum width of 960 pixels.
 
 ## Pages
 
@@ -33,42 +33,56 @@ Ideally, the landing page should fit all on one page to avoid users having to sc
 
 ### Quantitative Questions
 
-* Quantitative questions are displayed one at a time so that users do not get overwhelmed by multiple questions at once, and so that they can focus on the question at hand. This observation is validated by observations in the field, which indicate that such may be necessary.
+Quantitative questions are displayed one at a time to avoid overwhelming users and allow them to focus on the question at hand.
+This observation is validated by observations in the field.
 
-* By default, quantitative questions are represented as a range slider, with left and right anchor text on either side to denote the scale. This is more intuitive than direct numerical input.
+By default, quantitative questions are represented as a range (slider), with left and right labels on either side to add context and provide a scale.
+This is more intuitive than direct numerical input.
+The user's numerical response is also displayed, for two reasons.
+1. First, it clears up ambiguity with regard to the user's exact answer.
+2. Second, it makes the ["Peer Responses"](#peer-responses) page more understandable by illustrating the user's reply is numerical in nature.
 
-* The user's numerical response is also displayed, for two reasons. First, it clears up ambiguity with regard to the user's exact answer. Second, it makes the Peer Responses page more understandable by illustrating the user's reply is numerical in nature.
+The `Skip` and `Submit` buttons are colored red and blue, respectively, to distinguish them to a user at a glance.
 
-* The `Skip` and `Submit` buttons are colored red and blue, respectively, so that the user does not mistake one for the other.
+Users can always return to previous questions, where the slider with either be set to their previous response or reminded that they chose to skip a question.
 
 ### Rate Comments by Other Users
 
-* Other users' suggestions are displayed in clusters, such that the proximity of two comments is proportional to the similarity of their posters' answers to the quantitative questions. This is achieved using principle component analysis.
+Other users' suggestions are displayed in clusters by the similarity of the comment authors' quantitative question responses.
+This is achieved using principle component analysis, then projecting the authors' responses onto the first two principal components.
 
-* Researchers can tag comments, so that users know the topic of the comment he or she decides to rate.
+Researchers can tag comments, so that users have context for the comments before choosing what to rate.
+Comments with no tags display a placeholder `(?)`.
 
-* Users must rate at least two comments before continuing, so that we receive enough data to be useful for analysis.
+Users must rate at least two comments before continuing to encourage data collection and expose users to other suggestions.
+(Skipped comments count towards this two comment requirement, as users cannot be forced to provide a definite rating.)
+The "Next" button is disabled and colored gray while fewer than two comments have been rated.
+Users are free to rate up to all eight comments displayed.
 
-* Users are able to drag comments around the screen, in order to reveal comment tags that may be obstructed from view.
+The bloom icons and tags are rendered with [`d3`'s force simulation](https://github.com/d3/d3-force) (with repulsive forces) so that overlapping icons naturally push away from one another (the exactness of the PCA projection is not a major concern).
+Users also are able to drag comments around the screen, in order to reveal comment tags that may be obstructed from view (when the force simulation fails to adequately separate comments).
 
-* When a user selects a comment to rate, the rating window appears as a pop-up. This is so that the user understands rating a comment is just a sub-section of the section.
+When a user selects a comment to rate, the rating window appears as a modal so the user understands rating a comment is just a sub-section of current page.
 
 ### Qualitative Questions
 
-* The qualitative questions are displayed on the same page since there should be very few. This makes it more explicit the number of questions on the page, which may help reduce survey fatigue.
+The qualitative questions are displayed on the same page since there should be very few of them (to reduce survey fatigue).
 
 ### Personal Information
 
-* This page appears at the end of the survey, so that it does not affect the user's responses through stereotype threat. There is numerous research to back up the importance of this decision, including research on the topic of standardized tests such as the SAT.
+This page appears at the end of the survey to minimize possible effects of stereotype threat on the users' other responses.
 
-* The user is queried for their city name in addition to their barangay name, since two barangays may have the same name. By asking for both, we aim to guarantee uniqueness for each barangay.
-
-* We use autocomplete in each text field to help eliminate errors due to typos.
+Userse are queried for their province, city or municipality, and barangay.
+Each of these fields implement autocomplete functionality, but users are free to ignore suggestions (in the event districts change or our location data have mistakes in them).
+Collecting multiple fields not only narrows down how many suggestions the autocomplete makes, but also helps guarantee uniqueness (among the tens of thousands of barangays, many share the same name).
 
 ### Peer Responses
 
-* The peer responses page has to communicate a lot of information, including all the quantitative question prompts, the user's reply, and the average reply from other users. To make the page less overwhelming, we use a lot of whitespace and we display numerical data in large, easy-to-read bubbles.
+The peer responses page has to communicate a lot of information, including all the quantitative question prompts (as a reminder of what each question was about), the user's ratings, and the average ratings from other users.
+To make the page less overwhelming, distinct boxes and extensive whitespace separate the questions, and numerical data are displayed in large, easy-to-read bubbles.
+This page is shown after the user has submitted their responses (that is, cannot edit previous responses anymore) to minimize the effects of [social influence bias](http://goldberg.berkeley.edu/pubs/sanjay-recsys-v10.pdf).
 
 ### Thank You
 
-* This page is short and simple. It takes very little time and expresses gratitude to the user for contributing to our data.
+This page simply thanks the user for participating.
+The social media hooks and links to disaster preparedness resources were removed to reduce confusion regarding navigation.
