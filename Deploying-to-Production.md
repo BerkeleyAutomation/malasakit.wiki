@@ -15,7 +15,7 @@ The following tasks should be completed in order the first time Malasakit is dep
   Message files can be prepared with `make preparetrans` from the repository top level.
 6. Create an config file on your HTTP server to direct requests to your app. Malasakit was originally deployed using Apache; here is an example config, assuming that the app is hosted on a parent domain (e.g. `www.parent-domain.com/malasakit`):
 ```
-     WSGIDaemonProcess malasakit python-home=path/to/your/venv python path=/path/to/project/root:/path/to/venv/lib/python2.7/site-packages
+     WSGIDaemonProcess malasakit python-home=path/to/your/venv python-path=/path/to/project/root:/path/to/venv/lib/python2.7/site-packages
      Alias /malasakit/static /path/to/static/directory
      WSGIScriptAlias /malasakit /path/to/wsgi.py
      <Location /malasakit>
