@@ -14,14 +14,14 @@ The following tasks should be completed in order the first time Malasakit is dep
 5. Fill out all message files with translations.
   Message files can be prepared with `make preparetrans` from the repository top level.
 6. Create an config file on your HTTP server to direct requests to your app. Malasakit was originally deployed using Apache; here is an example config, assuming that the app is hosted on a parent domain (e.g. `www.parent-domain.com/malasakit`):
-
+```
      WSGIDaemonProcess malasakit python-home=path/to/your/venv python path=/path/to/project/root:/path/to/venv/lib/python2.7/site-packages
      Alias /malasakit/static /path/to/static/directory
      WSGIScriptAlias /malasakit /path/to/wsgi.py
      <Location /malasakit>
          WSGIProcessGroup malasakit
      </Location>
-
+```
 7. Configure the site to serve HTTPS only, and redirect all HTTP requests as HTTPS.
   This is not only good security practice, but is needed for browsers to trust [service workers](https://github.com/BerkeleyAutomation/malasakit-v1/wiki/Service-Workers-and-Offline-Functionality) so that Malasakit can run offline.
   [LetsEncrypt](https://letsencrypt.org/) is a good place to start for obtaining an HTTPS certificate, and `certbot` makes configuration relatively painless.
