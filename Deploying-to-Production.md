@@ -1,5 +1,6 @@
 As of this writing, Malasakit is deployed on a production server that uses Apache.
 The following tasks should be completed in order the first time Malasakit is deployed:
+0. Create a virtual env `venv` and run `pip install -r requirements.txt`. Also make sure you have `npm` installed.
 1. Set the MySQL password as an environment variable `mysql_pass` in Apache's `envvars` and as an environment variable in your server. Access the variable in `settings.py` as `os.environ.get('mysql_pass')`.
 2. Set a `SECRET_KEY` in `cafe/settings.py`.
   You can generate a new secret key by creating a new Django app.
@@ -12,10 +13,18 @@ The following tasks should be completed in order the first time Malasakit is dep
   This can be done either from the admin panel by another superuser, or from the command line by using the `createsuperuser` command of `manage.py`.
 5. Fill out all message files with translations.
   Message files can be prepared with `make preparetrans` from the repository top level.
-6. Configure the site to serve HTTPS only, and redirect all HTTP requests as HTTPS.
+6. Create an config file on your HTTP server to direct requests to your app. Malasakit was originally deployed using Apache; here is an example config, assuming that the app is hosted on a parent domain (e.g. `www.parent-domain.com/malasakit`)
+    WSGIDaemonProcess malasakit python-home=path/to/your/venv python path=/path/to/project/root:/path/to/venv/lib/python2.7/site-packages
+    Alias /malasakit/static /path/to/static/directory
+    WSGIScriptAlias /malasakit /path/to/wsgi.py
+    <Location /malasakit>
+        WSGIProcessGroup malasakit
+    </Location>
+
+7. Configure the site to serve HTTPS only, and redirect all HTTP requests as HTTPS.
   This is not only good security practice, but is needed for browsers to trust [service workers](https://github.com/BerkeleyAutomation/malasakit-v1/wiki/Service-Workers-and-Offline-Functionality) so that Malasakit can run offline.
   [LetsEncrypt](https://letsencrypt.org/) is a good place to start for obtaining an HTTPS certificate, and `certbot` makes configuration relatively painless.
-7. Identify a static root, the filesystem path where all static files are stored.
+8. Identify a static root, the filesystem path where all static files are stored.
   The static root is controlled by the `STATIC_ROOT` setting in `cafe/settings.py`.
   If you are serving Malasakit alongside other web applications, you may want to pool their static files together.
   By default, the static root is `cafe/static`.
