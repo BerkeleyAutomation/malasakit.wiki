@@ -1,5 +1,6 @@
 As of this writing, Malasakit is deployed on a production server that uses Apache.
 The following tasks should be completed in order the first time Malasakit is deployed:
+
 0. Create a virtual env `venv` and run `pip install -r requirements.txt`. Also make sure you have `npm` installed.
 1. Set the MySQL password as an environment variable `mysql_pass` in Apache's `envvars` and as an environment variable in your server. Access the variable in `settings.py` as `os.environ.get('mysql_pass')`.
 2. Set a `SECRET_KEY` in `cafe/settings.py`.
