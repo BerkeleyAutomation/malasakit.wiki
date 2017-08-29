@@ -1,24 +1,25 @@
 As of this writing, Malasakit is deployed on a production server that uses Apache.
-The following tasks should be completed the first time Malasakit is deployed:
-- Set the MySQL password as an environment variable `mysql_pass` in Apache's `envvars`.
-- Set a `SECRET_KEY` in `cafe/settings.py`.
+The following tasks should be completed in order the first time Malasakit is deployed:
+1. Set the MySQL password as an environment variable `mysql_pass` in Apache's `envvars` and as an environment variable in your server. Access the variable in `settings.py` as `os.environ.get('mysql_pass')`.
+2. Set a `SECRET_KEY` in `cafe/settings.py`.
   You can generate a new secret key by creating a new Django app.
-- Create any superuser accounts needed for accessing the admin panel.
-  This can be done either from the admin panel by another superuser, or from the command line by using the `createsuperuser` command of `manage.py`.
-- Fill out all message files with translations.
-  Message files can be prepared with `make preparetrans` from the repository top level.
-- Configure the site to serve HTTPS only, and redirect all HTTP requests as HTTPS.
-  This is not only good security practice, but is needed for browsers to trust [service workers](https://github.com/BerkeleyAutomation/malasakit-v1/wiki/Service-Workers-and-Offline-Functionality) so that Malasakit can run offline.
-  [LetsEncrypt](https://letsencrypt.org/) is a good place to start for obtaining an HTTPS certificate, and `certbot` makes configuration relatively painless.
-- Identify a static root, the filesystem path where all static files are stored.
-  The static root is controlled by the `STATIC_ROOT` setting in `cafe/settings.py`.
-  If you are serving Malasakit alongside other web applications, you may want to pool their static files together.
-  By default, the static root is `cafe/static`.
-- Initialize the `pcari` database in MySQL.
+3. Initialize the `pcari` database in MySQL.
   This can be done with `make createproddb`.
   The `pcari` database can be deleted with `make deleteproddb`.
   Once the database exists, use `./manage.py migrate --run-syncdb` to initialize empty tables.
   See the instructions below for [importing data from SQLite](#importing-data-from-sqlite).
+4. Create any superuser accounts needed for accessing the admin panel.
+  This can be done either from the admin panel by another superuser, or from the command line by using the `createsuperuser` command of `manage.py`.
+5. Fill out all message files with translations.
+  Message files can be prepared with `make preparetrans` from the repository top level.
+6. Configure the site to serve HTTPS only, and redirect all HTTP requests as HTTPS.
+  This is not only good security practice, but is needed for browsers to trust [service workers](https://github.com/BerkeleyAutomation/malasakit-v1/wiki/Service-Workers-and-Offline-Functionality) so that Malasakit can run offline.
+  [LetsEncrypt](https://letsencrypt.org/) is a good place to start for obtaining an HTTPS certificate, and `certbot` makes configuration relatively painless.
+7. Identify a static root, the filesystem path where all static files are stored.
+  The static root is controlled by the `STATIC_ROOT` setting in `cafe/settings.py`.
+  If you are serving Malasakit alongside other web applications, you may want to pool their static files together.
+  By default, the static root is `cafe/static`.
+
 
 Every time Malasakit is run, the following steps should be followed:
 - Update the source tree (if the project is a `git` repository, you can use `git pull origin master`).
