@@ -34,6 +34,13 @@ Each entry contains a tuple of two entries: a language code (such as `en`) and a
 To begin adding a new language, you would add another entry to `LANGUAGES`, then run
 
 ```
+$ make preparetrans
+```
+
+from the top of the repository to generate the desired message files.
+Then, run
+
+```
 $ python manage.py makemigrations
 $ python manage.py migrate
 ```
