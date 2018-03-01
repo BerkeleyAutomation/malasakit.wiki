@@ -1,4 +1,4 @@
-Creating a user with permission to view and download data but not permission to change.
+Creating a user with permission to view, download data, and see history without any permissions to edit any data.
 
 Login to admin page, create a user.
 1. Set staff status to ON (this lets the use login to the admin page)
