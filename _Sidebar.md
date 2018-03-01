@@ -3,6 +3,7 @@
 * [Setup](https://github.com/BerkeleyAutomation/malasakit-v1/wiki/Setup)
 * [Guidelines for Contributing](https://github.com/BerkeleyAutomation/malasakit-v1/wiki/Guidelines-for-Contributing)
 * [Deploying to Production](https://github.com/BerkeleyAutomation/malasakit-v1/wiki/Deploying-to-Production)
+* [Adding Users](https://github.com/BerkeleyAutomation/malasakit/wiki/Adding-users)
 
 ###### Architecture
 
