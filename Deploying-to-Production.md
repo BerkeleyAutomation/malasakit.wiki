@@ -4,7 +4,7 @@ The following tasks should be completed in order the first time Malasakit is dep
 0. Create a virtual env `venv` and run `pip install -r requirements.txt`. Also make sure you have `npm` installed.
 1. Set the MySQL password as an environment variable `mysql_pass` in Apache's `envvars` and as an environment variable in your server. Access the variable in `settings.py` as `os.environ.get('mysql_pass')`.
 2. Set a `SECRET_KEY` in `cafe/settings.py`.
-  You can generate a new secret key by creating a new Django app.
+  You can generate a new secret key by creating a new temporary Django app and copying over the secret key from its `settings.js`.
 3. Initialize the `pcari` database in MySQL.
   This can be done with `make createproddb`.
   The `pcari` database can be deleted with `make deleteproddb`.
