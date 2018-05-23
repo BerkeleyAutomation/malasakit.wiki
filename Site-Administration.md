@@ -61,3 +61,5 @@ In the example shown above, we can already see an interesting distribution for q
 > How many weeks has it been since you participated in a disaster drill?
 
 A significant number of respondents either skipped the question entirely (since they may have never participated in a disaster drill, so the question may not apply to them), or chose the maximum response of "9".
+
+## Adding Users

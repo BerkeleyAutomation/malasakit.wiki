@@ -42,55 +42,6 @@ However, the choice of database implementation is still important:
 * In production, MySQL, which is a more robust implementation of SQL, is preferred.
   MySQL, unlike SQLite, allows for concurrent writes, which is not an important feature for development, but is critical in production.
 
-## Tracking History
-Malasakit's database is designed to be insert-only, meaning that existing instances are essentially read-only.
-When editing an instance, a new instance should be saved instead.
-Therefore, all models inherit from an abstract `History` model, which has the following fields:
-* `active`: a boolean flag indicating whether an instance is considered "active" or not.
-  Only active instances are selected when rendering pages and processing data.
-  Inactive instances are effectively hidden from end users, and are intended to act as archived versions of active instances.
-  Therefore, inactive instances cannot be edited from the admin panel.
-* `predecessor`: a nullable foreign key to another instance of the same model.
-  This field points to which "parent" instance the more recent "child" descended from, or a null value if the "child" is the original.
-  Note that the field is many-to-one rather than one-to-one, so a "parent" can have multiple "children", which allows for a tree structure of revisions (much like barebones `git`, except there's no ability to merge two branches together).
-
-### Saving and Deleting Revisions
-Internally, history tracking functionality consists of two separate processes: saving and deletion.
-The former, saving version history, is implemented at the site administration layer.
-When an existing instance is saved from the [admin panel](https://github.com/BerkeleyAutomation/malasakit-v1/wiki/Site-Administration), the admin site invokes a custom save processing hook.
-First, the site uses the instance primary key to fetch the old instance from the database.
-Next, the revised instance is compared field-by-field to the old one.
-If only the field that changed was `active` (or no field at all), then the instance is updated in-place (that is, no new instance is created).
-Otherwise, a new instance is created whose predecessor is the old instance, and the old instance is marked as inactive.
-
-Version history deletion is implemented at the signal dispatching layer, which exists at a lower layer of abstraction than the site administration layer.
-When an instance is deleted, Django emits `pre_delete` and `post_delete` [signals](https://docs.djangoproject.com/en/1.11/topics/signals/) before and after the object is removed from the database.
-Custom hooks on history tracking models receive these signals and perform the following actions:
-* All "children" have their `predecessor` field updated to point to the deleted instance's `predecessor`, much like how one would perform deletion at an arbitrary node for trees.
-  This avoids issues with dangling pointers.
-* Next, the deleted instance passes on its `active` status to its predecessor (if the predecessor exists).
-  The rationale behind this action is to imitate "rollback" behavior, where an active deleted instance defers to its predecessor, a previous revision, which is activated.
-
-Note that the deletion hook is run on *all* instances, including those deleted from the console, for instance, whereas saving an instance from the console will bypass the save procedure described above, using the default in-place update procedure instead.
-This is because there is never a case where "children" revisions should lose contact with previous revisions, but there are a few edge cases where saving should *not* create a new instance (toggling the "active" flag is the best example of this exception).
-
-### History Structure
-As discussed, the many-to-one `predecessor` relationship supports a tree structure of revisions.
-* In cases where there should only be one variant of an object (for instance, only one up-to-date version of a question), one should get a linear revision tree (that is, a singly linked list).
-  The tail of this list should be the only active node.
-  This is the default behavior expected by the admin site.
-  Parent nodes are deactivated automatically when saving a new revision, so as long as one only edits the tail, no further actions are necesary to create this pattern.
-* There are other cases where having several active variants at once is desired (for instance, multiple translations of a comment).
-  This is achieved by editing the parent as in the linear history case, but reactivating a parent revision to create a separate branch.
-
-Note that child revisions do not receive the relationships of their parent.
-For instance, a revised comment does not receive the ratings of its unrevised predecessor.
-The reason for this behavior is twofold.
-Transferring comments to children would necessitate a many-to-many relationship, which significantly complicates the structure of the models.
-Furthermore, there is a need to distinguish between revisions.
-For instance, if the rating distribution changes dramatically after a quantitative question's wording is revised, then lumping all of the ratings together rather than attaching them to their respective question instances would result in a loss of information.
-Instead, you would traverse the revision tree if you wanted to obtain some sort of aggregate over all revisions.
-
 ## Question and Response Models
 The core of the database consists of concrete models derived from the abstract `Question` and `Response` models.
 Generally speaking, there is a one-to-one correspondence between question and response models:
