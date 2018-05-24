@@ -1,136 +1,126 @@
 This guide will help you run Malasakit on your local machine.
-You should have basic knowledge of the `git` version control system and access to a UNIX-like machine.
-([GitHub's tutorial](https://try.github.io/) is a good place to start for learning `git`, and [Git Bash](https://git-for-windows.github.io/) is recommended for Windows users.)
+You should have basic knowledge of the `git` version control system and access to a UNIX-like machine or emulator (for Windows, try [Git Bash](https://gitforwindows.org/)).
 
 ## Cloning
-To get a copy of Malasakit, navigate to your directory of choice, then run
-
+To download a copy of Malasakit, navigate to your directory of choice, then run
 ```
-$ git clone https://github.com/BerkeleyAutomation/malasakit-v1.git
+$ git clone https://github.com/BerkeleyAutomation/malasakit.git
 ```
 
 ## Dependencies
-Malasakit is written primarily in the Python and JavaScript programming languages.
+Malasakit is written in the Python and JavaScript programming languages.
 To run Malasakit, your machine must have a web browser and a Python 2 interpreter (preferably Python 2.7).
-Python is typically shipped with most Unix-like systems, including macOS and Linux.
-You can verify your version of Python by running `python -V` from the command line.
+Python is typically shipped with most UNIX-like systems, including macOS and Linux.
+You can check your version of Python by running `python -V` from the command line.
 
 ### Python Packages
+Malasakit also requires additional packages not included in a base Python installation.
 
-In addition, Malasakit requires additional packages not included in a base Python installation.
-These packages include:
-* [`django`](https://www.djangoproject.com/): a web application framework
-* `openpyxl`: a library for reading and writing Microsoft Excel spreadsheets
-* [`numpy`](http://www.numpy.org/): a numerical computation library
-* `MySQL-python`: a Python interface for [MySQL](https://www.mysql.com/), a SQL database implementation
-* `pylint`: a code style evaluator
-* `pylint_django`: a `pylint` plugin that is aware of Django-specific conventions
-* `pyyaml`: a library for parsing [YAML files](http://www.yaml.org/)
-* `django-htmlmin`: a Django plugin that minifies a rendered template's HTML before serving the page (reduces the amount of data that needs to be sent to the client)
-* `unicodecsv`: a wrapper around Python's default `csv` package that supports Unicode strings
-* [`selenium`](http://www.seleniumhq.org/): the Selenium WebDriver, bindings to automate browser interactions in Python for integration testing (requires the [ChromeDriver](https://sites.google.com/a/chromium.org/chromedriver/getting-started) binary)
+| Name                     | Description                                               | Version  |
+| ------------------------ | --------------------------------------------------------- | -------- |
+| `django`                 | A "batteries-included" web application framework          | `1.11.3` |
+| `django-htmlmin`         | Django plugin for minifying HTML (reduces page size)      | `0.10.0` |
+| `django-settings-export` | Makes Django `settings` available to the templater        | `1.2.1`  |
+| `twilio`                 | Simplifies interfacing with Twilio's REST API             | `latest` |
+| `openpyxl`               | Library for reading and writing Excel spreadsheets        | `2.4.7`  |
+| `numpy`                  | Scientific computing library to simplify some analysis    | `1.12.1` |
+| `MySQL-python`           | Python interface for MySQL, a SQL implementation          | `1.2.5`  |
+| `pylint`                 | Code style evaluator                                      | `1.7.1`  |
+| `pylint_django`          | `pylint` plugin aware of Django-specific conventions      | `0.7.2`  |
+| `pyyaml`                 | Library for parsing YAML files                            | `3.12`   |
+| `unicodecsv`             | Wrapper around Python's default `csv` library             | `0.14.1` |
+| `selenium`               | Browser automation library (requires [`ChromeDriver`](https://sites.google.com/a/chromium.org/chromedriver/getting-started)) | `3.4.3`  |
+| `decorator`              | Library for maniulating Python decorators                 | `latest` |
+| `sphinx`                 | Library for generating HTML documentation from docstrings | `latest` |
+| `sphinxcontrib-napoleon` | `sphinx` extension to support Google-style docstrings     | `latest` |
 
-The easiest way to install these packages is to use [`pip`](https://pip.pypa.io/en/stable/installing/), a Python package manager, by running
-
-```
-$ pip install -r requirements.txt
-```
-
-from the top level of the repository.
-This will install the packages listed in the `requirements.txt` file globally, which typically requires superuser privileges (that is, `sudo`).
-
-#### Using a Virtual Environment
-
-Alternatively, you may only want to install packages locally for this particular project.
-The [`virtualenv`](https://virtualenv.pypa.io/en/stable/) tool, which can be installed with
-
+First, install [`pip`](https://pip.pypa.io/en/stable/installing/), the standard Python package manager.
+Next, install [`virtualenv`](https://virtualenv.pypa.io/en/stable/) by running:
 ```
 $ pip install virtualenv
 ```
+`virtualenv` is a tool that allows you to simulate isolated Python environments.
+Since this command installs `virtualenv` globally, you may need to prepend this command with `sudo`.
 
-lets you do this by simulating an isolated Python environment.
-Note that this command installs `virtualenv` globally, so you may need to prepend this command with `sudo`.
-To use `virtualenv`, from the top level of the repository, run
-
+From the top level of the repository, run:
 ```
 $ virtualenv -p python2 venv
 ```
+This creates an environment inside the directory `malasakit/venv` that uses Python 2.
 
-This creates a new directory in the top level called `venv` that simulates a clean Python installation.
-(You may notice the `-p python2` flag, which avoids issues where `virtualenv` mistakenly uses `python3`.)
-Next, run
-
+Environments can be "activated" or "deactivated".
+Once "activated", any packages installed within the virtual environment become available to the Python interpreter.
+Therefore, any time you work on or run Malasakit, you should activate the virtual environment we just created by running:
 ```
 $ source venv/bin/activate
 ```
-
-to enable the virtual environment.
 You should now see `(venv)` before your command line prompt.
-To install the dependencies locally, run the `pip` command given like you would for a global installation (see above).
-To leave the virtual environment, use
+Also, any packages installed or removed at this point through `pip` does so for the virtual environment in `venv`.
 
+To install all the packages listed above at once, run:
+```
+$ pip install -r requirements.txt
+```
+`requirements.txt` is a plain text file that lists the packages needed and their versions.
+
+To deactivate the virtual environment, use:
 ```
 $ deactivate
 ```
 
-Note that the packages you installed are only available to you when the virtual environment is active.
-Therefore, you should activate the virtual environment prior to working on the project.
-You can also set up a virtual environment with [Anaconda](http://justinmi.me/blog/2017/04/15/python-virtual-env).
-
 ### JavaScript Packages
 
-For front-end development, you should install [`node` and `npm`](https://www.npmjs.com/get-npm), which will allow you to install packages written in JavaScript.
+For frontend development, you should install [`node` and `npm`](https://www.npmjs.com/get-npm), which will allow you to install packages written in JavaScript.
 (You can think of `npm` as the JavaScript analog of `pip` for Python.)
 
-The packages Malasakit uses are:
-* `less`: a compiler for [LESS](http://lesscss.org/), a CSS preprocessor that allows for greater abstraction
-* `watch-lessc`: an application that watches your LESS files for changes, then automatically compiles them with `lessc`
+| Name          | Description                                                | Version |
+| ------------- | ---------------------------------------------------------- | ------- |
+| `less`        | A compiler for LESS, a CSS preprocessor                    | `2.7.2` |
+| `watch-lessc` | Automatically compile LESS files that have changed on disk | `0.0.3` |
+| `jshint`      | A JavaScript linter                                        | `2.9.5` |
 
-To install these packages with `npm`, from the top level of the repository, run
-
+To install these packages with `npm`, from the top level of the repository, run:
 ```
 $ npm install -g
 ```
-
 The `-g` flag tells NPM to install the packages listed in `dependencies` and `devDependencies` in `package.json` globally, so you may need to prepend this command with `sudo`.
 
 To compile the stylesheets once, navigate to `malasakit-v1/malasakit-django/pcari/static/css`, then run
-
 ```
 $ lessc -x main.less main.min.css
 ```
 
-`main.min.css` is the minified stylesheet each template uses.
+`main.min.css` is the minified stylesheet each HTML page uses.
 To automatically compile `main.less` when you make changes to the file, run
-
 ```
 $ watch-lessc -i main.less -o main.min.css
 ```
 
 ### Other Dependencies
-
 Django's translation system relies on [GNU's `xgettext`](https://www.gnu.org/savannah-checkouts/gnu/gettext/manual/html_node/xgettext-Invocation.html).
 `xgettext` is installed by default on most Linux systems.
 On macOS, `xgettext` can be installed through `brew`.
 
 ## Data
 This repository does not include data generated in production.
-To set up a local database for development purposes, from the `malasakit-django` directory, run
-
+To set up a local database for development purposes, from the `malasakit` directory (not the top-level directory), run:
 ```
 $ python manage.py migrate
 ```
 
-After this command, you should now see a `db.sqlite3` file in the `malasakit-django` directory.
+After this command, you should now see a `db.sqlite3` file in the `malasakit` directory.
 
 To obtain a populated SQLite file, contact the maintainers.
 
-## Running the Application
-Once you have run the migration command, run
+If you plan to work on the feature phone application, you will also need to populate your database with voice prompts:
+```
+$ python manage.py loaddata feature_phone/fixtures/*-instructions.yaml
+```
 
+## Running the Application
+Once you have run the migration command, run:
 ```
 $ python manage.py runserver
 ```
-
 to bring up a local development server, which will print out helpful debug information.
 Next, open up a web browser, navigate to `localhost:8000`. If everything worked, you should see a landing page.
