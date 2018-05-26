@@ -40,6 +40,8 @@ By default, the bloom icon is a speech bubble depicted by the [`comment` icon of
 
 Similarly, there is also an option to update the image shown on the landing page.
 
+<div style="page-break-after: always;"></div>
+
 ## Viewing Quantitative Responses
 On the "Statistics" page, which is reachable through the navigation bar links, you can compare the distribution of responses for multiple quantitative questions.
 The histogram is drawn with [`Chart.js`](http://www.chartjs.org/).

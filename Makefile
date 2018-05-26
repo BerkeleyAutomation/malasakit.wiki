@@ -1,5 +1,5 @@
 BUILD_PATH=build
-SOURCES=Home.md Setup.md Guidelines-for-Contributing.md Deploying-to-Production.md Models.md Local-Storage.md Service-Workers.md Translation.md User-Interface.md Site-Administration.md
+SOURCES=Home.md Setup.md Guidelines-for-Contributing.md Deploying-to-Production.md Models.md Local-Storage.md Service-Workers.md Translation.md Feature-Phone.md User-Interface.md Site-Administration.md
 INTERMEDIARY_TARGETS=$(addprefix $(BUILD_PATH)/,$(SOURCES:.md=.pdf))
 TARGET=$(BUILD_PATH)/malasakit-wiki.pdf
 MARGIN=22

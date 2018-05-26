@@ -20,6 +20,8 @@ This base template does the following:
 
 The contents of the top-level components ([`nav`, `header`, `main`, `footer`](https://developer.mozilla.org/en-US/docs/Web/HTML/Element)) is wrapped in a `div.container` element, which centers the content and constrains it to a maximum width of 960 pixels.
 
+<div style="page-break-after: always;"></div>
+
 ## Pages
 
 ### Landing
@@ -27,6 +29,8 @@ The contents of the top-level components ([`nav`, `header`, `main`, `footer`](ht
 
 This page is minimal, so that the user can acquaint themselves with the system and change languages, if need be.
 Ideally, the landing page should fit all on one page to avoid users having to scroll down to find the "Begin" navigation button.
+
+<div style="page-break-after: always;"></div>
 
 ### Personal Information
 ![Personal information page](assets/img/walkthrough/personal-information.png)
@@ -36,6 +40,8 @@ The list of barangays is set by the administrators to target ongoing field tests
 Nevertheless, there is an "other" option that allows non-field-test participants to specify their barangay in an open text field.
 Data cleaning would need to be done on the backend to reconcile "dirty" inputs.
 
+<div style="page-break-after: always;"></div>
+
 ### Quantitative Questions
 ![Quantitative questions page](assets/img/walkthrough/quantitative-questions.png)
 
@@ -44,6 +50,8 @@ This observation has been validated by observations in the field.
 
 By default, quantitative questions are represented as a row of buttons, with emoticons on either side to add context on the meaning of the ratings.
 The "Previous" and "Skip" buttons are colored red and blue, respectively, to distinguish them to a user at a glance.
+
+<div style="page-break-after: always;"></div>
 
 ### Rate Comments by Other Users
 ![Comment rating page (bloom)](assets/img/walkthrough/rate-comments-bloom.png)
@@ -62,15 +70,21 @@ The bloom icons and tags are rendered with [`d3`'s force simulation](https://git
 ![Comment rating page (model)](assets/img/walkthrough/rate-comments-modal.png)
 A modal opens when a user selects a comment.
 
+<div style="page-break-after: always;"></div>
+
 ### Qualitative Questions
 ![Qualitative questions page](assets/img/walkthrough/qualitative-questions.png)
 The qualitative questions are all displayed on the same page since, to reduce survey fatigue, there should be few of them.
+
+<div style="page-break-after: always;"></div>
 
 ### Peer Responses
 ![Peer responses page](assets/img/walkthrough/peer-responses.png)
 
 The peer responses page communicates how others rated the questions visually through the same emoticons used in the quantitative question section.
 This page is shown after the user has submitted their responses to minimize the effects of [social influence bias](http://goldberg.berkeley.edu/pubs/sanjay-recsys-v10.pdf).
+
+<div style="page-break-after: always;"></div>
 
 ### Thank You
 ![End-of-survey page](assets/img/walkthrough/end.png)

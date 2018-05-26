@@ -73,6 +73,8 @@ $ deactivate
 For frontend development, you should install [`node` and `npm`](https://www.npmjs.com/get-npm), which will allow you to install packages written in JavaScript.
 (You can think of `npm` as the JavaScript analog of `pip` for Python.)
 
+<div style="page-break-after: always;"></div>
+
 | Name          | Description                                                | Version |
 | ------------- | ---------------------------------------------------------- | ------- |
 | `less`        | A compiler for LESS, a CSS preprocessor                    | `2.7.2` |
@@ -116,6 +118,8 @@ If you plan to work on the feature phone application, you will also need to popu
 ```
 $ python manage.py loaddata feature_phone/fixtures/*-instructions.yaml
 ```
+
+<div style="page-break-after: always;"></div>
 
 ## Running the Application
 Once you have run the migration command, run:

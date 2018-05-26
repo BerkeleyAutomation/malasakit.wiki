@@ -34,6 +34,7 @@ Instead, create new migrations to roll back unwanted changes.
 ### Choosing a Database Implementation
 As discussed, Django uses models to provide database-agnostic persistent storage.
 This means that, regardless of one's underlying database implementation, such as SQLite or MySQL, the behavior of each model from Python should remain the same.
+
 However, the choice of database implementation is still important:
 * For local development, the Malasakit project uses SQLite, which is a lightweight SQL implementation that operates on files.
   There are no passwords, accounts, or other complex configuration hurdles.
