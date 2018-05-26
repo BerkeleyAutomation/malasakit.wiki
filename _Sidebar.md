@@ -8,6 +8,7 @@
 * [Local Storage](https://github.com/BerkeleyAutomation/malasakit/wiki/Local-Storage)
 * [Service Workers](https://github.com/BerkeleyAutomation/malasakit/wiki/Service-Workers)
 * [Translation](https://github.com/BerkeleyAutomation/malasakit/wiki/Translation)
+* [Feature Phone](https://github.com/BerkeleyAutomation/malasakit/wiki/Feature-Phone)
 
 ###### Frontend
 * [User Interface](https://github.com/BerkeleyAutomation/malasakit/wiki/User-Interface)
