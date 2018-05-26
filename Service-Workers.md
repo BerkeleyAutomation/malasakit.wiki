@@ -3,7 +3,7 @@ To allow Malasakit to run offline, the site backend has been designed to serve e
 This design allows [service workers](https://developers.google.com/web/fundamentals/getting-started/primers/service-workers) to cache pages and static files, which are then served when the client is offline.
 
 At the time of this writing, service workers are a relatively new technology intended replace the [deprecated `AppCache` standard](https://html.spec.whatwg.org/multipage/offline.html#offline), so [not all browsers may support this feature](https://developer.mozilla.org/en-US/docs/Web/API/Service_Worker_API#Browser_compatibility).
-**For offline field tests, Google Chrome for Android platforms is generally recommended.**
+**For offline field tests, Google Chrome for Android platforms is recommended.**
 
 When a device first connects to Malasakit, a service worker script is installed and caches a predetermined list of pages and files.
 The script then monitors outgoing `GET` requests, and serves the requested files from the cache when network connectivity is not available.
@@ -13,7 +13,7 @@ Whenever connectivity is available, the cache should be refreshed with the lates
 To determine whether a service worker was successfully installed on a device, disable the device's network connection, then reload the site.
 The desired page should appear even without a connection.
 
-<div style="page-break-after: always;"></div>
+<!-- <div style="page-break-after: always;"></div> -->
 
 ## Developing with Service Workers
 Service workers can be finicky to test and debug.
@@ -58,6 +58,5 @@ Browsers also demand that service workers be served over encrypted HTTPS (secure
 [LetsEncrypt](https://letsencrypt.org/) is a good place to start for obtaining a certificate.
 
 ## Additional References
-
 - [Google's introduction to service workers](https://developers.google.com/web/fundamentals/getting-started/primers/service-workers)
 - [Service worker API specification](https://developer.mozilla.org/en-US/docs/Web/API/Service_Worker_API)
